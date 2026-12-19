@@ -121,7 +121,7 @@
     {"id":"zumu-kg","name":"זומו קריית גת","city":"קריית גת","address":"הזרחן 13, אזור התעשייה","hours":"א׳–ה׳ 08:00–20:00 · ו׳, שבת 10:00–16:00","url":"https://zumu.org.il/home/"},
     {"id":"tatarbut-kiryat-hamelacha","name":"ת״א תרבות קריית המלאכה","city":"תל אביב","address":"קריית המלאכה","hours":"","url":""},
     {"id":"cartoon-museum","name":"המוזיאון הישראלי לקריקטורה ולקומיקס","city":"חולון","address":"","hours":"ב׳, ד׳ 10:00–13:00 · ג׳, ה׳ 17:00–20:00 · שבת 10:00–15:00 · א׳, ו׳ סגור","url":"https://cartoon.org.il/"},
-    {"id":"rishon-museum","name":"מוזיאון ראשון לציון","city":"ראשון לציון","address":"","hours":"","url":""},
+    {"id":"rishon-museum","name":"מוזיאון ראשון לציון","city":"ראשון לציון","address":"אחד העם 2, פינת כיכר המייסדים","hours":"א׳–ה׳ 09:00–14:00 · שבת 10:00–14:00","url":"https://www.rlzm.co.il/exhibitions/"},
     {"id":"hakikar","name":"הכיכר – קמפוס האמנויות","city":"ירושלים","address":"","hours":"","url":""},
     {"id":"castel-museum","name":"מוזיאון משה קסטל","city":"מעלה אדומים","address":"רחוב המוזיאון 1","hours":"א׳, ב׳, ג׳, ה׳ 10:00–16:00 · ד׳ 12:00–20:00","url":"https://castelmuseum.co.il/he/"},
     {"id":"italian-jewish-museum","name":"מוזיאון יהדות איטליה","city":"ירושלים","address":"הלל 25","hours":"א׳, ג׳, ה׳ 10:30–16:30","url":"https://www.moija.org/"},
