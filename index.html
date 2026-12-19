@@ -40,7 +40,7 @@ h2{margin:2px 0 0;font-size:23px;line-height:1.3}
 .short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .more{display:none;position:absolute;top:0;left:0;right:0;z-index:5;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .desc.has-more{padding-inline-end:32px;cursor:pointer}
-.desc.has-more::after{content:'+';position:absolute;inset-inline-end:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--card);font:700 15px/18px system-ui,Arial,sans-serif;text-align:center}
+.desc.has-more::after{content:'';position:absolute;inset-inline-end:8px;top:8px;width:18px;height:18px;border-radius:50%;background:linear-gradient(var(--card),var(--card)) center/8px 2px no-repeat,linear-gradient(var(--card),var(--card)) center/2px 8px no-repeat,var(--accent)}
 .desc.has-more:hover::after,.desc.has-more:focus::after{opacity:0}
 .desc.has-more:hover .more,.desc.has-more:focus .more{display:block}
 .meta{color:var(--soft);font-size:17px}
@@ -76,6 +76,6 @@ textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius
 </div>
 <section id="setup" hidden></section>
 <main id="list"></main>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
