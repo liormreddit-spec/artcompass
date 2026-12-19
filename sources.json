@@ -72,7 +72,6 @@
     {"id":"p8","name":"גלריה P8","city":"תל אביב","address":"הפטיש 1","hours":"ד׳, ה׳ 15:00–20:00 · ו׳, שבת 10:00–15:00","url":"https://www.p8gallery.net/"},
     {"id":"yad-labanim-raanana","name":"גלריית יד לבנים","city":"רעננה","address":"אחוזה 147","hours":"","url":"https://www.raanana.muni.il/gd_place/%D7%94%D7%92%D7%9C%D7%A8%D7%99%D7%94-%D7%94%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%AA/"},
     {"id":"thelab","name":"המעבדה לאמנות","city":"תל אביב","address":"הרצל 119","hours":"","url":"https://www.facebook.com/the.lab.artspace.tlv/","social":true},
-    {"id":"lohamei","name":"גלריה לוחמי הגטאות","city":"קיבוץ לוחמי הגטאות","address":"","hours":"","url":"https://www.facebook.com/groups/830277664392289/","social":true},
     {"id":"mahanayim","name":"גלריה מחניים","city":"קיבוץ מחניים","address":"","hours":"","url":"https://www.instagram.com/mahanayim_gallery/","social":true},
     {"id":"musrara","name":"גלריה מוסררה","city":"ירושלים","address":"שבטי ישראל 22","hours":"א׳–ה׳ 10:00–17:00","url":"https://musrara.co.il/social_gallery/hebmigratoryschooling/"},
     {"id":"prima","name":"גלריה פרימה","city":"תל אביב","address":"הירקון 105","hours":"","url":"https://www.prima.co.il/prima-gallery","note":"האתר לא נפתח בבדיקה האוטומטית"},
