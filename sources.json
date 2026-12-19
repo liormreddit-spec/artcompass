@@ -128,7 +128,7 @@
     {"id":"ramat-hanadiv","name":"גני רמת הנדיב","city":"זכרון יעקב","address":"","hours":"א׳, ד׳, ו׳ 08:00–16:00 · ב׳, ג׳, ה׳, שבת 08:00 עד חצי שעה אחרי השקיעה","url":"https://www.ramat-hanadiv.org.il/"},
     {"id":"janco-dada","name":"מוזיאון ינקו דאדא","city":"עין הוד","address":"","hours":"ה׳, ו׳, שבת 11:00–14:00","url":"https://www.jancodada.co.il/"},
     {"id":"gottesman-etching","name":"מרכז גוטסמן לתחריט","city":"קיבוץ כברי","address":"","hours":"","url":""},
-    {"id":"kupferman-house","name":"בית אוסף קופפרמן","city":"קיבוץ לוחמי הגטאות","address":"","hours":"","url":""},
+    {"id":"kupferman-house","name":"בית אוסף קופפרמן","city":"קיבוץ לוחמי הגטאות","address":"","hours":"א׳, ו׳, שבת 10:00–15:00 · בימים אחרים בתיאום מראש","url":"https://kupferman-collection.co.il/"},
     {"id":"yigal-allon-house","name":"בית יגאל אלון","city":"קיבוץ גינוסר","address":"","hours":"","url":""},
     {"id":"beit-hashomer","name":"מוזיאון בית השומר","city":"קיבוץ כפר גלעדי","address":"","hours":"","url":""},
     {"id":"philistine-museum","name":"המוזיאון לתרבות הפלשתים ע״ש קורין ממן","city":"אשדוד","address":"השייטים 16","hours":"א׳, ג׳–ה׳ 09:00–16:00 · ב׳ 09:00–20:00 · ו׳, שבת 10:00–14:00","url":"https://phcm.co.il/"}
