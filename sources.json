@@ -124,7 +124,7 @@
     {"id":"rishon-museum","name":"מוזיאון ראשון לציון","city":"ראשון לציון","address":"","hours":"","url":""},
     {"id":"hakikar","name":"הכיכר – קמפוס האמנויות","city":"ירושלים","address":"","hours":"","url":""},
     {"id":"castel-museum","name":"מוזיאון משה קסטל","city":"מעלה אדומים","address":"רחוב המוזיאון 1","hours":"א׳, ב׳, ג׳, ה׳ 10:00–16:00 · ד׳ 12:00–20:00","url":"https://castelmuseum.co.il/he/"},
-    {"id":"italian-jewish-museum","name":"מוזיאון יהדות איטליה","city":"ירושלים","address":"","hours":"","url":""},
+    {"id":"italian-jewish-museum","name":"מוזיאון יהדות איטליה","city":"ירושלים","address":"הלל 25","hours":"א׳, ג׳, ה׳ 10:30–16:30","url":"https://www.moija.org/"},
     {"id":"ramat-hanadiv","name":"גני רמת הנדיב","city":"זכרון יעקב","address":"","hours":"א׳, ד׳, ו׳ 08:00–16:00 · ב׳, ג׳, ה׳, שבת 08:00 עד חצי שעה אחרי השקיעה","url":"https://www.ramat-hanadiv.org.il/"},
     {"id":"janco-dada","name":"מוזיאון ינקו דאדא","city":"עין הוד","address":"","hours":"ה׳, ו׳, שבת 11:00–14:00","url":"https://www.jancodada.co.il/"},
     {"id":"gottesman-etching","name":"מרכז גוטסמן לתחריט","city":"קיבוץ כברי","address":"","hours":"","url":""},
