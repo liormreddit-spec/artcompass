@@ -41,6 +41,19 @@ function markMore() {
   });
 }
 
+// Accessibility mark: wheelchair icon (crossed out when not accessible) plus text.
+function accessRow(ok) {
+  const d = el('div');
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5v7h5l2.5 5"/><path d="M11 11h5"/><path d="M7.5 12a5 5 0 1 0 7 6.5"/>' + (ok ? '' : '<path d="M3 3l18 18"/>');
+  const t = el('span', ok ? 'נגיש' : 'לא נגיש');
+  const w = el('div', '', 'acc ' + (ok ? 'yes' : 'no'));
+  w.append(s, t);
+  d.append(el('strong', 'נגישות'), w);
+  return d;
+}
+
 function row(label, value) {
   const d = el('div');
   d.append(el('strong', label), el('div', value));
@@ -68,6 +81,7 @@ function card(x) {
   const info = el('div', '', 'info');
   info.append(row('שעות פתיחה', v.hours ? v.hours.split(' · ').join('\n') : 'לא פורסמו, בדקו באתר'));
   if (v.address) info.append(row('כתובת', v.address));
+  if (v.access === 'yes' || v.access === 'no') info.append(accessRow(v.access === 'yes'));
   b.append(info);
   if (web(x.url)) {
     const link = el('a', 'לדף התערוכה');
