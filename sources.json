@@ -116,7 +116,7 @@
     {"id":"umm-al-fahem","name":"המרכז לאמנות אום אל-פחם","city":"אום אל-פחם","address":"חיפה 20","hours":"","url":"https://ummelfahemgallery.com/"},
     {"id":"negev-museum","name":"מוזיאון הנגב לאמנות","city":"באר שבע","address":"העצמאות 60","hours":"ב׳, ג׳, ה׳ 10:00–14:00 · ד׳ 10:00–14:00, 16:00–19:00 · ו׳, שבת 10:00–14:00 · א׳ סגור","url":"https://negev-museum.org.il/"},
     {"id":"muza","name":"מוז״א, מוזיאון ארץ ישראל","city":"תל אביב","address":"חיים לבנון 2","hours":"ב׳, ד׳, שבת 10:00–16:00 · ג׳, ה׳ 10:00–21:00 · ו׳ 10:00–14:00 · א׳ סגור","url":"https://www.eretzmuseum.org.il/"},
-    {"id":"hamecarer","name":"המקרר","city":"תל אביב","address":"החשמונאים 90","hours":"","url":"https://hamecarer.co.il/"},
+    {"id":"hamecarer","name":"המקרר","city":"תל אביב","address":"החשמונאים 90","hours":"ב׳–ה׳ 10:00–16:00 · ו׳ 09:00–15:00","url":"https://hamecarer.co.il/"},
     {"id":"zumu-kg","name":"זומו קריית גת","city":"קריית גת","address":"הזרחן 13, אזור התעשייה","hours":"א׳–ה׳ 08:00–20:00 · ו׳, שבת 10:00–16:00","url":"https://zumu.org.il/home/"},
     {"id":"tatarbut-kiryat-hamelacha","name":"ת״א תרבות קריית המלאכה","city":"תל אביב","address":"קריית המלאכה","hours":"","url":""},
     {"id":"cartoon-museum","name":"המוזיאון הישראלי לקריקטורה ולקומיקס","city":"חולון","address":"אילונה פהר 3","hours":"ב׳, ד׳ 10:00–13:00 · ג׳, ה׳ 17:00–20:00 · שבת 10:00–15:00 · א׳, ו׳ סגור","url":"https://cartoon.org.il/"},
