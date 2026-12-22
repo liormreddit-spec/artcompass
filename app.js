@@ -4,7 +4,7 @@ const today = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/
 const days = iso => Math.round((new Date(iso) - today) / DAY);
 const fmt = iso => iso ? iso.split('-').reverse().join('.') : '';
 const web = url => /^https:\/\//.test(url || '') ? url : '';
-let items = [], venues = {};
+let items = [], venues = {}, descCount = 0;
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -23,23 +23,48 @@ function status(x, seed) {
   return ['', ''];
 }
 
-// Two lines on the card; the longer text (or the full short one) opens over it on mouse hover (or a tap on a phone).
+// Two lines on the card; the longer text (or the full short one) opens over it on mouse hover, or with the "+" button.
 function description(x) {
   const d = el('div', '', 'desc');
-  d.append(el('div', x.desc, 'short'));
-  d.tabIndex = 0;
-  d.append(el('div', x.more || x.desc, 'more'));
+  const more = el('div', x.more || x.desc, 'more');
+  more.id = 'more-' + (++descCount);
+  const b = el('button', '', 'toggle');
+  b.type = 'button'; b.hidden = true;
+  b.setAttribute('aria-label', 'תיאור מלא: ' + x.title);
+  b.setAttribute('aria-controls', more.id);
+  b.setAttribute('aria-expanded', 'false');
+  d.append(el('div', x.desc, 'short'), b, more);
   if (x.more) d.dataset.more = '1';
+  d.onclick = () => { if (d.classList.contains('has-more')) setOpen(d, !d.classList.contains('open')); };
+  d.onmouseleave = () => d.classList.remove('closed');
   return d;
+}
+
+function setOpen(d, open) {
+  d.classList.toggle('open', open);
+  d.classList.toggle('closed', !open);
+  d.querySelector('.toggle').setAttribute('aria-expanded', open);
 }
 
 // A "+" shows on a description only when there is more to read (a longer text, or a cut-off short one).
 function markMore() {
   document.querySelectorAll('.desc').forEach(d => {
     const s = d.querySelector('.short');
-    d.classList.toggle('has-more', Boolean(d.dataset.more) || s.scrollHeight > s.clientHeight + 1);
+    const has = Boolean(d.dataset.more) || s.scrollHeight > s.clientHeight + 1;
+    d.classList.toggle('has-more', has);
+    d.querySelector('.toggle').hidden = !has;
   });
 }
+
+// Escape closes an open description; so does moving on to another part of the page.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.desc.open, .desc:hover').forEach(d => setOpen(d, false));
+});
+document.addEventListener('focusout', e => {
+  const d = e.target.closest?.('.desc.open');
+  if (d && !d.contains(e.relatedTarget)) setOpen(d, false);
+});
 
 // Accessibility mark: wheelchair icon (crossed out when not accessible) plus text.
 function accessRow(ok) {
@@ -66,13 +91,13 @@ function card(x) {
   const a = el('article');
   if (web(x.image)) {
     const img = el('img');
-    img.src = x.image; img.alt = x.title; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    img.src = x.image; img.alt = 'תמונה מהתערוכה ' + x.title; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
     img.onerror = () => img.remove();
     a.append(img);
   }
   const b = el('div', '', 'body');
   if (x.label) b.append(el('span', x.label, 'badge'));
-  b.append(el('h2', x.title), el('div', x.artists, 'artists'));
+  b.append(el('h3', x.title), el('div', x.artists, 'artists'));
   if (x.desc) b.append(description(x));
   b.append(el('div', [v.name, v.city].filter(Boolean).join(' · ')));
   b.append(el('div', 'פתיחה: ' + (fmt(x.opens) || 'לא פורסם') + (x.closes ? ' · נעילה: ' + fmt(x.closes) : ''), 'meta'));
@@ -86,6 +111,7 @@ function card(x) {
   if (web(x.url)) {
     const link = el('a', 'לדף התערוכה');
     link.href = x.url; link.target = '_blank'; link.rel = 'noopener';
+    link.setAttribute('aria-label', 'לדף התערוכה ' + x.title + ' (נפתח בחלון חדש)');
     b.append(link);
   }
   a.append(b);
@@ -101,9 +127,10 @@ function render() {
   const fresh = when || venue ? [] : shown.filter(x => x.fresh);
   const rest = shown.filter(x => !fresh.includes(x));
   const list = fresh.length
-    ? [el('h3', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h3', 'שאר התערוכות', 'group'), ...rest.map(card)]
-    : rest.map(card);
-  $('list').replaceChildren(...(list.length ? list : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
+    ? [el('h2', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h2', 'שאר התערוכות', 'group'), ...rest.map(card)]
+    : [el('h2', 'תערוכות', 'sr'), ...rest.map(card)];
+  $('list').replaceChildren(...(shown.length ? list : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
+  $('count').textContent = shown.length ? 'מוצגות ' + shown.length + ' תערוכות' : 'אין תערוכות להצגה כאן';
   markMore();
 }
 
@@ -165,7 +192,7 @@ async function enableNotifications() {
     config = JSON.stringify({ publicKey: b64(publicRaw), privateKey: jwk.d, subscription: sub.toJSON() });
     localStorage.setItem('push-config', config);
   }
-  const area = el('textarea'); area.value = config; area.readOnly = true;
+  const area = el('textarea'); area.value = config; area.readOnly = true; area.setAttribute('aria-label', 'קוד ההתראות');
   const copy = el('button', 'העתקה');
   copy.onclick = () => navigator.clipboard.writeText(config).then(() => copy.textContent = 'הועתק');
   box.replaceChildren(el('p', 'צעד אחד אחרון: העתיקו את הקוד ושמרו אותו ב-GitHub כסוד בשם PUSH_CONFIG. הקוד פרטי, אל תשלחו אותו לאף אחד.'), area, copy);
