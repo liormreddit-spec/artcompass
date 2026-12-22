@@ -66,14 +66,15 @@ document.addEventListener('focusout', e => {
   if (d && !d.contains(e.relatedTarget)) setOpen(d, false);
 });
 
-// Accessibility mark: wheelchair icon (crossed out when not accessible) plus text.
-function accessRow(ok) {
+// Accessibility mark: wheelchair icon (crossed out when not accessible, with a "!" when unknown) plus text.
+function accessRow(access) {
+  const state = access === 'yes' || access === 'no' ? access : 'unknown';
   const d = el('div');
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = '<circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5v7h5l2.5 5"/><path d="M11 11h5"/><path d="M7.5 12a5 5 0 1 0 7 6.5"/>' + (ok ? '' : '<path d="M3 3l18 18"/>');
-  const t = el('span', ok ? 'נגיש' : 'לא נגיש');
-  const w = el('div', '', 'acc ' + (ok ? 'yes' : 'no'));
+  s.innerHTML = '<circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5v7h5l2.5 5"/><path d="M11 11h5"/><path d="M7.5 12a5 5 0 1 0 7 6.5"/>' + { yes: '', no: '<path d="M3 3l18 18"/>', unknown: '<path stroke-width="1.5" d="M19.5 3v6"/><path stroke-width="1.8" d="M19.5 12v.01"/>' }[state];
+  const t = el('span', { yes: 'נגיש', no: 'לא נגיש', unknown: 'בדקו באתר' }[state]);
+  const w = el('div', '', 'acc ' + state);
   w.append(s, t);
   d.append(el('strong', 'נגישות'), w);
   return d;
@@ -106,7 +107,7 @@ function card(x) {
   const info = el('div', '', 'info');
   info.append(row('שעות פתיחה', v.hours ? v.hours.split(' · ').join('\n') : 'לא פורסמו, בדקו באתר'));
   if (v.address) info.append(row('כתובת', v.address));
-  if (v.access === 'yes' || v.access === 'no') info.append(accessRow(v.access === 'yes'));
+  info.append(accessRow(v.access));
   b.append(info);
   if (web(x.url)) {
     const link = el('a', 'לדף התערוכה');
