@@ -113,7 +113,7 @@
     {"id":"marie","name":"גלריה מרי","city":"ירושלים","address":"אגריפס 12","hours":"ג׳–ה׳ 14:30–19:30 · שבת 11:00–14:00","url":"https://www.mariegallery.co.il/"},
     {"id":"kis","name":"גלריה כיס","city":"באר שבע","address":"ההסתדרות 39","hours":"","url":"https://www.facebook.com/events/1740870700408741/","social":true},
     {"id":"digital-art","name":"המרכז לאמנות דיגיטלית","city":"חולון","address":"האמוראים 4","hours":"ג׳ 16:00–20:00 · ד׳, ה׳ 14:00–18:00 · ו׳ 10:00–14:00 · שבת 11:00–15:00","url":"https://cda.org.il/"},
-    {"id":"umm-al-fahem","name":"המרכז לאמנות אום אל-פחם","city":"אום אל-פחם","address":"חיפה 20","hours":"","url":"https://ummelfahemgallery.com/"},
+    {"id":"umm-al-fahem","name":"המרכז לאמנות אום אל-פחם","city":"אום אל-פחם","address":"חיפה 20","hours":"","url":"https://ummelfahemmuseum.com/"},
     {"id":"negev-museum","name":"מוזיאון הנגב לאמנות","city":"באר שבע","address":"העצמאות 60","hours":"ב׳, ג׳, ה׳ 10:00–14:00 · ד׳ 10:00–14:00, 16:00–19:00 · ו׳, שבת 10:00–14:00 · א׳ סגור","url":"https://negev-museum.org.il/"},
     {"id":"muza","name":"מוז״א, מוזיאון ארץ ישראל","city":"תל אביב","address":"חיים לבנון 2","hours":"ב׳, ד׳, שבת 10:00–16:00 · ג׳, ה׳ 10:00–21:00 · ו׳ 10:00–14:00 · א׳ סגור","url":"https://www.eretzmuseum.org.il/","access":"yes"},
     {"id":"hamecarer","name":"המקרר","city":"תל אביב","address":"החשמונאים 90","hours":"ב׳–ה׳ 10:00–16:00 · ו׳ 09:00–15:00","url":"https://hamecarer.co.il/"},
