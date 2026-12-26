@@ -142,7 +142,9 @@ async function load() {
   const seed = data.items.map(x => x.found).sort()[0];
   items = data.items.filter(x => !x.closes || days(x.closes) >= 0);
   items.forEach(x => { [x.kind, x.label] = status(x, seed); x.fresh = isNew(x, seed); });
-  items.sort((a, b) => (b.opens || '').localeCompare(a.opens || ''));
+  // Open shows first (newest opening first, then those with no date), upcoming ones last (soonest first).
+  const group = x => x.opens && days(x.opens) > 0 ? 2 : x.opens ? 0 : 1;
+  items.sort((a, b) => group(a) - group(b) || (group(a) === 2 ? a.opens.localeCompare(b.opens) : (b.opens || '').localeCompare(a.opens || '')));
   $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
   // Cities with the most museums and galleries first (3 or more, biggest first), a dashed line, then the rest A-B.
   const perCity = {};
