@@ -45,7 +45,7 @@
     {"id":"by5","name":"גלריה BY5","city":"תל אביב","address":"בר יוחאי 5","hours":"ג׳, ד׳ 10:00–16:00 · ה׳ 11:00–18:00 · ו׳, שבת 10:00–14:00","url":"https://artsinisrael.org/by5/"},
     {"id":"light-boxes","name":"גלריית קופסאות האור","city":"תל אביב","address":"סמטת מזל דגים 1","hours":"","url":"","social":true},
     {"id":"talis","name":"גלריה TaLis","city":"ירושלים","address":"שמעון בן שטח 7","hours":"","url":"https://www.instagram.com/talis_gallery/","social":true},
-    {"id":"tivon","name":"הגלריה לאמנות ישראלית טבעון","city":"קריית טבעון","address":"המגדל 2","hours":"","url":"https://tivon-lib.co.il/"},
+    {"id":"tivon","name":"הגלריה לאמנות ישראלית טבעון","city":"קריית טבעון","address":"המגדל 2","hours":"א׳–ג׳, ה׳ 9:00–19:00 · ו׳ 9:00–12:00 · שבת 11:00–13:00 · ד׳ סגור","url":"https://tivon-lib.co.il/"},
     {"id":"ramat-hasharon","name":"הגלריה לאמנות עכשווית רמת השרון","city":"רמת השרון","address":"שדרות ויצמן 20","hours":"","url":"https://www.facebook.com/p/Ramat-Hasharon-Contemporary-Art-Gallery-%D7%94%D7%92%D7%9C%D7%A8%D7%99%D7%94-%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%AA-%D7%A2%D7%9B%D7%A9%D7%95%D7%95%D7%99%D7%AA-%D7%A8%D7%9E%D7%AA-%D7%94%D7%A9%D7%A8%D7%95%D7%9F-100063971207607/","social":true},
     {"id":"arthura","name":"גלריה ארטורה","city":"עמק חפר","address":"קמפוס רופין","hours":"א׳, ג׳, ה׳ 10:00–14:00 · ו׳, שבת 10:00–14:00","url":"https://arthura.org/"},
     {"id":"givat-haviva","name":"גלריה גבעת חביבה","city":"גבעת חביבה","address":"","hours":"","url":"https://www.artcenter.org.il/cgi-webaxy/item?index"},
