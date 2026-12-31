@@ -147,7 +147,7 @@ function render() {
 function showStats(shows, places) {
   const num = n => el('b', String(n));
   const a = num(shows), b = num(places), l1 = el('span'), l2 = el('span');
-  l1.append(a, ' תערוכות'); l2.append('ב-', b, ' מוזיאונים וגלריות');
+  l1.append(a, ' תערוכות'); l2.append(b, ' מוזיאונים וגלריות');
   $('stats').replaceChildren(l1, l2);
   $('stats').hidden = false;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

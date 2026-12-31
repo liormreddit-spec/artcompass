@@ -15,10 +15,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1.1875rem/1.5 system-ui
 header{padding:24px 16px 0;max-width:1400px;margin:auto}
 h1{margin:0}
 .hero{position:relative;container-type:inline-size}
-.stats{position:absolute;left:50%;transform:translateX(-50%);top:44%;margin:0;text-align:center;white-space:nowrap;color:#d56047;line-height:1.25;font-size:max(1rem,2.2cqw)}
+.stats{position:absolute;left:50%;transform:translate(-50%,-50%);top:64%;margin:0;text-align:center;white-space:nowrap;color:#d56047;line-height:1.25;font-size:max(1rem,2.2cqw)}
 .stats b{font-size:1.5em;font-variant-numeric:tabular-nums}
 .stats span{display:block}
-@media(max-width:700px){.stats{top:29%;font-size:max(.875rem,4cqw);line-height:1.15}}
+@media(max-width:700px){.stats{top:59%;font-size:max(.8125rem,3.8cqw);line-height:1.2}}
 h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 80%;border-radius:16px}
 @media(max-width:700px){h1 img{aspect-ratio:3/2}}
 .sub{color:var(--soft);font-size:1.0625rem}
@@ -111,6 +111,6 @@ html{scroll-padding-top:150px}
 <section id="setup" role="status" hidden></section>
 <p id="count" class="sr" role="status"></p>
 <main id="list" tabindex="-1"></main>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
