@@ -128,7 +128,8 @@ const ICONS = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',
   whatsapp: '<path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 8.5c-.8 3 3.500 7.300 6.500 6.500l.5-1.500-2.200-1-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1-1-2.200z"/>',
   facebook: '<circle cx="12" cy="12" r="9"/><path d="M15.500 8h-1.200a2 2 0 0 0-2 2v11M9.500 13h5"/>',
-  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800v.01"/>'
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800v.01"/>',
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.400 0l3-3a4.5 4.5 0 0 0-6.400-6.400l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.400 0l-3 3a4.5 4.5 0 0 0 6.400 6.400l1-1"/>'
 };
 
 function iconButton(tag, icon, label) {
@@ -186,6 +187,13 @@ function shareControls(x, v) {
     outside('whatsapp', 'שיתוף בוואטסאפ', 'https://wa.me/?text=' + encodeURIComponent(full)),
     outside('facebook', 'שיתוף בפייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)));
   if (phone) menu.append(insta);
+  // The plain link: phones open their share sheet, computers copy it.
+  const link = iconButton('button', 'link', phone ? 'שיתוף קישור' : 'העתקת קישור');
+  link.onclick = () => {
+    if (phone) return navigator.share({ title: x.title, url }).catch(() => {});
+    navigator.clipboard.writeText(url).then(() => status.textContent = 'הקישור הועתק.', () => status.textContent = 'ההעתקה לא הצליחה.');
+  };
+  menu.append(link);
   wrap.append(menu, toggle, status);
   return wrap;
 }
