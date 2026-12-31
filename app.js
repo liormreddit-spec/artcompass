@@ -334,3 +334,13 @@ $('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceC
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 load().catch(() => $('list').replaceChildren(el('p', 'לא הצלחתי לטעון את הנתונים. נסו לרענן.', 'msg')));
 window.addEventListener('hashchange', () => { if (items.length) { render(); scrollTo(0, 0); } });
+// The banner leads back to the main view: no shared exhibition, search or filters.
+$('home').onclick = e => {
+  e.preventDefault();
+  $('q').value = $('city').value = '';
+  fillVenues();
+  $('venue').value = '';
+  $('when').querySelector('[data-v=""]').click();
+  showAll();
+  scrollTo(0, 0);
+};
