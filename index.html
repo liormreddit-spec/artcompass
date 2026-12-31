@@ -20,6 +20,12 @@ h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;ob
 .barwrap{max-width:1400px;margin:auto;padding:12px 16px 10px}
 @media(min-width:701px) and (min-height:500px){.barwrap{position:sticky;top:0;z-index:10;background:var(--bg)}}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{position:relative;margin-bottom:8px}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--control);border-radius:999px;padding:8px 18px 8px 48px}
+.search input::placeholder{color:var(--soft)}
+.search button{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:0;background:transparent;line-height:1}
+.found{color:var(--soft);font-size:1.0625rem;margin-top:8px}
+.found:empty{display:none}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pills button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
 select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--control);border-radius:999px;padding:7px 14px}
@@ -62,7 +68,7 @@ textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius
 .group{grid-column:1/-1;margin:8px 0 0;font-size:1.6875rem}
 @media(min-width:1000px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:150px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;right:8px;top:-80px;z-index:20;padding:8px 14px;background:var(--card);border:2px solid var(--accent);border-radius:10px}
 .skip:focus{top:8px}
@@ -76,7 +82,11 @@ html{scroll-padding-top:90px}
   <h1><picture><source media="(max-width:700px)" srcset="banner-mobile.jpg" width="2000" height="1333"><img src="banner-wide.jpg" width="2000" height="857" alt="אז מה רואים השבוע? לוח תערוכות"></picture></h1>
   <div class="sub" id="updated"></div>
 </header>
-<nav class="barwrap" aria-label="סינון תערוכות">
+<nav class="barwrap" aria-label="חיפוש וסינון תערוכות">
+  <div class="search">
+    <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="חיפוש תערוכה" placeholder="חיפוש: תערוכה, אמן, גלריה או עיר">
+    <button id="clear" type="button" aria-label="ניקוי החיפוש" hidden>✕</button>
+  </div>
   <div class="bar">
     <select id="city" aria-label="עיר"><option value="">כל הערים</option></select>
     <select id="venue" aria-label="מקום תצוגה"><option value="">כל המוזיאונים והגלריות</option></select>
@@ -88,10 +98,11 @@ html{scroll-padding-top:90px}
     </div>
     <button id="notify" hidden>הפעלת התראות</button>
   </div>
+  <div class="found" id="found"></div>
 </nav>
 <section id="setup" role="status" hidden></section>
 <p id="count" class="sr" role="status"></p>
 <main id="list" tabindex="-1"></main>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

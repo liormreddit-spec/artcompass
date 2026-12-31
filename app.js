@@ -121,17 +121,25 @@ function card(x) {
 
 let when = '';
 
+// Search ignores vowel marks, quote marks and hyphens, so "מוזא" finds "מוז״א".
+const plain = s => String(s || '').replace(/[\u0591-\u05C7"'׳״’”“\-–]/g, '').toLowerCase();
+const searchText = x => plain([x.title, x.artists, x.desc, x.more, venues[x.venue]?.name, venues[x.venue]?.city].join(' '));
+
 function render() {
   const city = $('city').value, venue = $('venue').value;
-  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!venue || x.venue === venue) && (!when || (when === 'new' ? x.fresh : x.kind === when)));
-  // Default view: new exhibitions first, then everything else. A single place is one list.
-  const fresh = when || venue ? [] : shown.filter(x => x.fresh);
+  const words = plain($('q').value).split(/\s+/).filter(Boolean);
+  $('clear').hidden = !$('q').value;
+  const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!venue || x.venue === venue) && (!when || (when === 'new' ? x.fresh : x.kind === when)) && words.every(w => x.search.includes(w)));
+  // Default view: new exhibitions first, then everything else. A single place or a search is one list.
+  const fresh = when || venue || words.length ? [] : shown.filter(x => x.fresh);
   const rest = shown.filter(x => !fresh.includes(x));
   const list = fresh.length
     ? [el('h2', 'תערוכות חדשות', 'group'), ...fresh.map(card), el('h2', 'שאר התערוכות', 'group'), ...rest.map(card)]
     : [el('h2', 'תערוכות', 'sr'), ...rest.map(card)];
-  $('list').replaceChildren(...(shown.length ? list : [el('p', 'אין תערוכות להצגה כאן.', 'msg')]));
-  $('count').textContent = shown.length ? 'מוצגות ' + shown.length + ' תערוכות' : 'אין תערוכות להצגה כאן';
+  const none = words.length ? 'לא נמצאו תערוכות. נסו מילה אחרת או נקו את החיפוש.' : 'אין תערוכות להצגה כאן.';
+  $('list').replaceChildren(...(shown.length ? list : [el('p', none, 'msg')]));
+  $('count').textContent = shown.length ? 'מוצגות ' + shown.length + ' תערוכות' : none;
+  $('found').textContent = words.length && shown.length ? (shown.length === 1 ? 'נמצאה תערוכה אחת' : 'נמצאו ' + shown.length + ' תערוכות') : '';
   markMore();
 }
 
@@ -141,7 +149,7 @@ async function load() {
   venues = Object.fromEntries(src.venues.map(v => [v.id, v]));
   const seed = data.items.map(x => x.found).sort()[0];
   items = data.items.filter(x => !x.closes || days(x.closes) >= 0);
-  items.forEach(x => { [x.kind, x.label] = status(x, seed); x.fresh = isNew(x, seed); });
+  items.forEach(x => { [x.kind, x.label] = status(x, seed); x.fresh = isNew(x, seed); x.search = searchText(x); });
   // Open shows first (newest opening first, then those with no date), upcoming ones last (soonest first).
   const group = x => x.opens && days(x.opens) > 0 ? 2 : x.opens ? 0 : 1;
   items.sort((a, b) => group(a) - group(b) || (group(a) === 2 ? a.opens.localeCompare(b.opens) : (b.opens || '').localeCompare(a.opens || '')));
@@ -203,6 +211,9 @@ async function enableNotifications() {
 
 $('city').onchange = () => { fillVenues(); render(); };
 $('venue').onchange = render;
+$('q').oninput = () => { clearTimeout(window.st); window.st = setTimeout(render, 150); };
+$('clear').onclick = () => { $('q').value = ''; render(); $('q').focus(); };
+$('q').onkeydown = e => { if (e.key === 'Escape' && $('q').value) $('clear').onclick(); };
 // The "when" filter is a row of buttons; the pressed one is highlighted.
 $('when').onclick = e => {
   const b = e.target.closest('button');
