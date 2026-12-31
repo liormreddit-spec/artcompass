@@ -13,8 +13,24 @@ function code(x) {
   return (h >>> 0).toString(36);
 }
 
+// ?img=1 returns the exhibition's picture from this site, so a phone can share the file itself.
+// Only pictures listed in exhibitions.json can be fetched.
+async function picture(x, res) {
+  const r = await fetch(x.image).catch(() => null);
+  const type = r?.headers.get('content-type') || '';
+  const body = r?.ok && type.startsWith('image/') ? Buffer.from(await r.arrayBuffer()) : null;
+  if (!body || body.length > 4e6) {
+    res.statusCode = 404;
+    return res.end();
+  }
+  res.setHeader('Content-Type', type);
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.end(body);
+}
+
 module.exports = (req, res) => {
   const x = data.items.find(i => code(i) === req.query.code);
+  if (x && req.query.img && /^https:\/\//.test(x.image || '')) return picture(x, res);
   if (!x) {
     res.statusCode = 302;
     res.setHeader('Location', '/');

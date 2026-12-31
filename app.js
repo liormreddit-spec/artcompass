@@ -157,7 +157,13 @@ function shareControls(x, v) {
   status.setAttribute('role', 'status');
   const toggle = iconButton('button', 'share', 'שיתוף התערוכה ' + x.title);
   toggle.setAttribute('aria-expanded', 'false');
+  // Instagram takes a picture file, not a link. It is offered on phones only: computers cannot share to it.
+  const phone = Boolean(navigator.share) && matchMedia('(pointer: coarse)').matches;
+  // The picture is fetched when the menu opens, because a phone allows sharing only right after a tap.
+  let photo;
+  const fetchPhoto = () => photo || (photo = web(x.image) ? jpeg('/api/share?img=1&code=' + code(x)) : Promise.resolve(null));
   toggle.onclick = () => {
+    if (phone && menu.hidden) fetchPhoto().then(f => wrap.file = f);
     menu.hidden = !menu.hidden;
     status.textContent = '';
     toggle.setAttribute('aria-expanded', !menu.hidden);
@@ -168,21 +174,36 @@ function shareControls(x, v) {
     return l;
   };
   const insta = iconButton('button', 'instagram', 'שיתוף באינסטגרם');
-  // Instagram has no share link: phones use their own share sheet, computers get the text copied.
   insta.onclick = () => {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    const file = wrap.file;
+    // No picture (or the phone cannot share files): share the text and link instead.
+    if (!file || !navigator.canShare?.({ files: [file] }))
       return navigator.share({ title: x.title, text, url }).catch(() => {});
-    navigator.clipboard.writeText(full).then(
-      () => status.textContent = 'הטקסט הועתק. הדביקו אותו באינסטגרם.',
-      () => status.textContent = 'ההעתקה לא הצליחה.');
-    window.open('https://www.instagram.com/', '_blank', 'noopener');
+    navigator.clipboard.writeText(full).then(() => status.textContent = 'הטקסט הועתק. הדביקו אותו בכיתוב.', () => {});
+    navigator.share({ files: [file] }).catch(e => { if (e.name !== 'AbortError') status.textContent = 'השיתוף לא הצליח. לחצו שוב.'; });
   };
   menu.append(
     outside('whatsapp', 'שיתוף בוואטסאפ', 'https://wa.me/?text=' + encodeURIComponent(full)),
-    outside('facebook', 'שיתוף בפייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)),
-    insta);
+    outside('facebook', 'שיתוף בפייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)));
+  if (phone) menu.append(insta);
   wrap.append(menu, toggle, status);
   return wrap;
+}
+
+// A picture as a JPEG file (the format Instagram accepts best); null when it cannot be loaded.
+async function jpeg(src) {
+  try {
+    const r = await fetch(src);
+    if (!r.ok) return null;
+    const img = await createImageBitmap(await r.blob());
+    const c = el('canvas');
+    c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0);
+    const blob = await new Promise(done => c.toBlob(done, 'image/jpeg', .92));
+    return blob && new File([blob], 'exhibition.jpg', { type: 'image/jpeg' });
+  } catch { return null; }
 }
 
 // The code of a shared exhibition, when the page was opened from a shared link.
