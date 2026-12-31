@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtCompass — אוסף התערוכות בישראל | מהדורת כרטיסים והזמנות</title>
+  <title>אז מה רואים השבוע? לוח תערוכות</title>
 
   <!-- Google Fonts: Frank Ruhl Libre (Serif), Heebo (UI/Body), IBM Plex Mono (Serials & Codes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1544,10 +1544,10 @@ const MOCK_SOURCES = {
 
       const list = open.map((x, i) => {
         const v = venues[x.venue] || { name: x.venue };
-        let status = ['מוצג כעת', '#166534'];
-        if (x.opens && days(x.opens) > 0) status = ['נפתחת בקרוב', '#B45309'];
+        let status = ['מוצג כעת', '#0F4A24'];
+        if (x.opens && days(x.opens) > 0) status = ['נפתחת בקרוב', '#7C3403'];
         else if (x.closes && days(x.closes) <= 7) status = ['שבוע אחרון', '#9F1239'];
-        else if (x.opens && days(x.opens) >= -7) status = ['נפתחה השבוע', '#1D4ED8'];
+        else if (x.opens && days(x.opens) >= -7) status = ['נפתחה השבוע', '#17348F'];
         return {
           id: i + 1,
           title: x.title,
@@ -1881,5 +1881,70 @@ const MOCK_SOURCES = {
     #top .bn-stats .dot{display:none}
   }
 </style>
+<style id="a11y">
+  .rubber-stamp{opacity:1 !important}
+  #search-input::placeholder{color:#5C574F;opacity:1}
+  nav.barwrap select,nav.barwrap .pills button,nav.barwrap .search input{border-color:#857e74}
+  html{scroll-padding-top:190px}
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .skip{position:absolute;right:8px;top:-80px;z-index:60;padding:10px 16px;background:#FBF8F1;border:2px solid #1F1D1A;border-radius:8px;font-weight:700;color:#1F1D1A}
+  .skip:focus{top:8px}
+  @media(prefers-reduced-motion:reduce){.ephemera-card,.ephemera-card:hover{transition:none !important;transform:none !important}}
+</style>
+<script>
+  /* ---- התאמות נגישות (ת"י 5568) ---- */
+  (() => {
+    const grid = document.getElementById('ephemera-grid');
+    grid.removeAttribute('aria-live');
+    grid.setAttribute('tabindex', '-1');
+
+    const skip = document.createElement('a');
+    skip.className = 'skip'; skip.href = '#ephemera-grid'; skip.textContent = 'דילוג לרשימת התערוכות';
+    document.body.prepend(skip);
+
+    // Screen readers hear only how many results there are, not every card.
+    document.getElementById('results-counter').removeAttribute('role');
+    const count = document.createElement('p');
+    count.className = 'vh'; count.setAttribute('role', 'status');
+    document.body.append(count);
+
+    const legal = document.getElementById('legal');
+    legal.querySelector('h2').id = 'legal-title';
+    legal.setAttribute('aria-labelledby', 'legal-title');
+
+    // The "+" keeps one name; aria-expanded says whether it is open.
+    toggleDesc = (button) => button.setAttribute('aria-expanded', button.closest('.desc-box').classList.toggle('open'));
+
+    const label = (el, text) => el.setAttribute('aria-label', text);
+    function decorate() {
+      grid.querySelectorAll('article').forEach((card) => {
+        const title = card.querySelector('h2').textContent.trim();
+        card.querySelectorAll('.page-link').forEach((a) => label(a, 'לדף התערוכה ' + title + ' (נפתח בחלון חדש)'));
+        card.querySelectorAll('.sh').forEach((s) => label(s, s.title + ': ' + title + (s.tagName === 'A' ? ' (נפתח בחלון חדש)' : '')));
+        card.querySelectorAll('summary').forEach((s) => label(s, 'כתובת, שעות ונגישות: ' + title));
+        card.querySelectorAll('.more-btn').forEach((b) => label(b, 'הרחבת התיאור: ' + title));
+        // Venue codes and serial numbers are decoration.
+        card.querySelectorAll(':scope > [class*="w-[86px]"], :scope > .bg-ink').forEach((d) => d.setAttribute('aria-hidden', 'true'));
+        card.querySelectorAll('span[dir="ltr"]').forEach((s) => {
+          const text = s.textContent.trim();
+          if (text.startsWith('NO.')) s.setAttribute('aria-hidden', 'true');
+          else if (text.endsWith('?')) {
+            s.innerHTML = text.slice(0, -1) + '<span aria-hidden="true">?</span><span class="vh" dir="rtl">תאריך נעילה לא פורסם</span>';
+          }
+        });
+        card.querySelectorAll('span').forEach((s) => {
+          if (s.childElementCount === 0 && s.textContent.startsWith('ADMISSION')) s.innerHTML = '<span lang="en" aria-hidden="true">ADMISSION · </span>כרטיס כניסה';
+        });
+      });
+    }
+    const draw = renderGrid;
+    renderGrid = () => {
+      draw();
+      decorate();
+      const n = grid.querySelectorAll('article').length;
+      count.textContent = n === 0 ? 'לא נמצאו תערוכות' : n === 1 ? 'מוצגת תערוכה אחת' : 'מוצגות ' + n + ' תערוכות';
+    };
+  })();
+</script>
 </body>
 </html>
