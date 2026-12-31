@@ -38,7 +38,7 @@
     {"id":"maya","name":"גלריה מאיה","city":"תל אביב","address":"שביל המרץ 2","hours":"ד׳, ה׳ 12:00–18:00 · ו׳, שבת 11:00–14:00","url":"https://www.mayagallerytlv.com/"},
     {"id":"binyamin","name":"גלריה בנימין","city":"תל אביב","address":"שביל המרץ 5","hours":"ד׳ 11:00–16:00 · ה׳ 15:00–20:00 · ו׳, שבת 10:00–15:00","url":"https://www.binyamin-gallery.com/","access":"yes"},
     {"id":"studios-tlv","name":"סדנאות האמנים תל אביב","city":"תל אביב","address":"התבור 32","hours":"ג׳–ה׳ 15:00–19:00 · ו׳, שבת 10:00–14:00","url":"https://artistsstudiostlv.org.il/"},
-    {"id":"hanina","name":"גלריה חנינא","city":"תל אביב","address":"המרץ 5","hours":"ד׳, ה׳ 13:00–19:00 · ו׳, שבת 10:00–14:00","url":"https://www.hanina.org/"},
+    {"id":"hanina","name":"גלריה חנינא","city":"תל אביב","address":"שביל המפעל 5, קומה 4","hours":"ד׳, ה׳ 13:00–19:00 · ו׳, שבת 10:00–14:00","url":"https://www.hanina.org/"},
     {"id":"mazal-dagim","name":"גלריה מזל דגים","city":"תל אביב","address":"סמטת מזל דגים 5","hours":"","url":"","social":true},
     {"id":"davinci","name":"תרבות דה וינצ׳י","city":"תל אביב","address":"לאונרדו דה וינצ׳י 14","hours":"","url":"https://www.instagram.com/tatarbut_davinci/","social":true},
     {"id":"hagalleria-hahaya","name":"הגלריה החיה","city":"ירושלים","address":"בצלאל 11","hours":"","url":"https://visualtheatre.co.il/%D7%94%D7%92%D7%9C%D7%A8%D7%99%D7%94-%D7%94%D7%97%D7%99%D7%94/","access":"yes"},
@@ -131,7 +131,9 @@
     {"id":"gfh-museum","name":"מוזיאון בית לוחמי הגטאות","city":"קיבוץ לוחמי הגטאות","address":"ד״נ גליל מערבי","hours":"א׳–ה׳ 09:00–16:00 · שבת וערבי חג סגור","url":"https://www.gfh.org.il/תערוכות"},
     {"id":"yigal-allon-house","name":"בית יגאל אלון","city":"קיבוץ גינוסר","address":"","hours":"","url":""},
     {"id":"beit-hashomer","name":"מוזיאון בית השומר","city":"קיבוץ כפר גלעדי","address":"","hours":"","url":""},
-    {"id":"philistine-museum","name":"המוזיאון לתרבות הפלשתים ע״ש קורין ממן","city":"אשדוד","address":"השייטים 16","hours":"א׳, ג׳–ה׳ 09:00–16:00 · ב׳ 09:00–20:00 · ו׳, שבת 10:00–14:00","url":"https://phcm.co.il/","access":"yes"}
+    {"id":"philistine-museum","name":"המוזיאון לתרבות הפלשתים ע״ש קורין ממן","city":"אשדוד","address":"השייטים 16","hours":"א׳, ג׳–ה׳ 09:00–16:00 · ב׳ 09:00–20:00 · ו׳, שבת 10:00–14:00","url":"https://phcm.co.il/","access":"yes"},
+    {"id":"ganshmuel","name":"גלריה גן שמואל","city":"קיבוץ גן שמואל","address":"","hours":"","url":"https://www.instagram.com/ganshmuelgallery/","social":true},
+    {"id":"barbur","name":"גלריה ברבור","city":"ירושלים","address":"יפו 97, בניין כלל, קומה 6","hours":"ב׳–ה׳ 16:00–20:00 · ו׳ 10:00–14:00","url":"https://barburgallery.org/he/"}
   ],
   "guides": ["https://www.erev-rav.com/israel-art-map"]
 }
