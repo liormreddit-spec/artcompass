@@ -26,5 +26,5 @@ const title = fresh.length === 1 ? 'תערוכה חדשה' : `${fresh.length} ת
 const body = fresh.slice(0, 3).map(line).join('\n') + (fresh.length > 3 ? '\nועוד…' : '');
 
 webpush.setVapidDetails('https://github.com', publicKey, privateKey);
-await webpush.sendNotification(subscription, JSON.stringify({ title, body, image: fresh[0].image }));
+await webpush.sendNotification(subscription, JSON.stringify({ title, body }));
 console.log(`Sent notification for ${fresh.length} exhibition(s).`);

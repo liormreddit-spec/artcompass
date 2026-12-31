@@ -1,145 +1,427 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f3ee">
-<title>אז מה רואים השבוע? לוח תערוכות</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="אז מה רואים השבוע? לוח תערוכות">
-<meta property="og:description" content="תערוכות בגלריות ובמוזיאונים בישראל">
-<meta property="og:image" content="https://artcompass-il.vercel.app/banner-wide-v2.jpg">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@800&display=swap">
-<link rel="apple-touch-icon" href="icon-v2-192.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אז מה רואים השבוע? לוח תערוכות</title>
+  <meta name="theme-color" content="#EFEAE0" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="אז מה רואים השבוע? לוח תערוכות" />
+  <meta property="og:description" content="תערוכות בגלריות ובמוזיאונים בישראל" />
+  <meta property="og:image" content="https://artcompass-il.vercel.app/images/art-wave.jpg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-v2-192.png" />
+
+  <!-- Google Fonts: Frank Ruhl Libre (Serif), Heebo (UI/Body), IBM Plex Mono (Serials & Codes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800&family=Assistant:wght@800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'sans-serif'],
+            serif: ['"Frank Ruhl Libre"', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            desk: '#EFEAE0',
+            ink: '#1F1D1A',
+            muted: '#5C574F',
+            crimson: '#9F1239',
+            cobalt: '#1D4ED8',
+            forest: '#166534',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --desk-bg: #EFEAE0;
+    }
+
+    body {
+      background-color: var(--desk-bg);
+      color: #1F1D1A;
+      font-family: 'Heebo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(31, 29, 26, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(31, 29, 26, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Tactile archival paper-grain noise overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle paper fiber texture inside cards */
+    .card-paper-texture {
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(31,29,26,0.03) 100%);
+    }
+
+    /* Tactile resting tilt & lift-off-the-desk hover */
+    .ephemera-card {
+      transform: rotate(var(--tilt, 0deg));
+      box-shadow: 0 3px 10px rgba(31, 29, 26, 0.09), 0 1px 2px rgba(31, 29, 26, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ephemera-card:hover {
+      transform: translateY(-6px) rotate(0deg);
+      box-shadow: 0 16px 30px -8px rgba(31, 29, 26, 0.18), 0 4px 10px -2px rgba(31, 29, 26, 0.09);
+      z-index: 15;
+    }
+
+    /* Style A: Semicircular ticket notches matching desk color */
+    .ticket-notch-top,
+    .ticket-notch-bottom {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: var(--desk-bg);
+      left: 76px; /* aligned with the tear-off stub seam */
+      z-index: 10;
+      box-shadow: inset 0 1px 3px rgba(31, 29, 26, 0.14);
+    }
+    .ticket-notch-top {
+      top: -10px;
+    }
+    .ticket-notch-bottom {
+      bottom: -10px;
+    }
+
+    /* Style B: Translucent angled masking-tape strip */
+    .masking-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2.5deg);
+      width: 112px;
+      height: 24px;
+      background: rgba(246, 238, 214, 0.78);
+      border-left: 1px dashed rgba(31, 29, 26, 0.12);
+      border-right: 1px dashed rgba(31, 29, 26, 0.12);
+      box-shadow: 0 1px 3px rgba(31, 29, 26, 0.1);
+      backdrop-filter: blur(1px);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Style C: Punched lanyard/hook hole */
+    .punched-hole {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: var(--desk-bg);
+      border: 1.5px solid rgba(31, 29, 26, 0.22);
+      box-shadow: inset 0 2px 3px rgba(31, 29, 26, 0.18);
+    }
+
+    /* Style C: Glossy round museum admission dot sticker */
+    .museum-sticker {
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 6px rgba(31, 29, 26, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      transform: rotate(12deg);
+    }
+
+    .rubber-stamp, article .text-xs > span:first-child { white-space: nowrap; }
+    /* Rubber Ink Stamps */
+    .rubber-stamp {
+      mix-blend-mode: multiply;
+      opacity: 0.84;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    /* Animated "Stamped into Wallet" effect */
+    @keyframes stampSlam {
+      0% {
+        transform: scale(2.1) rotate(-18deg);
+        opacity: 0;
+      }
+      65% {
+        transform: scale(0.94) rotate(-8deg);
+        opacity: 0.92;
+      }
+      100% {
+        transform: scale(1) rotate(-9deg);
+        opacity: 0.88;
+      }
+    }
+    .wallet-stamp-anim {
+      animation: stampSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Vertical rotated text for ticket stubs */
+    .stub-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .modal-leaflet {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+  </style>
+  <style>
+    #top{max-width:1400px;margin:auto;width:100%;padding:24px 16px 0;font-size:1.1875rem;line-height:1.5;font-family:system-ui,"Segoe UI",Arial,sans-serif}
+    #top .hero{position:relative;container-type:inline-size}
+    #top #home{display:block;border-radius:16px}
+    #top h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 80%;border-radius:16px}
+    #top .stats{pointer-events:none;position:absolute;left:50%;transform:translate(-50%,-50%);top:64%;margin:0;text-align:center;white-space:nowrap;color:#d56047;line-height:1.25;font-family:Assistant,system-ui,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:max(1rem,2.6cqw)}
+    #top .stats b{font-size:1.4em;font-variant-numeric:tabular-nums}
+    #top .stats span{display:block}
+    @media(max-width:700px){#top h1 img{aspect-ratio:2000/1160;object-position:50% 50%}#top .stats{top:53%;font-size:max(1rem,5.55cqw);line-height:1.3}#top .stats b{font-size:1.3em}}
+    #top .subrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    #top .sub{color:#6d675f;font-size:1.0625rem}
+    #top .rights{color:#b4472e;font-size:1.0625rem;text-decoration:underline;margin-inline-start:auto;cursor:pointer}
+    .barwrap{max-width:1400px;margin:auto;width:100%;padding:12px 16px 10px;font-size:1.1875rem;line-height:1.5;font-family:system-ui,"Segoe UI",Arial,sans-serif}
+    @media(min-width:701px) and (min-height:500px){.barwrap{position:sticky;top:0;z-index:30;background:#EFEAE0}}
+    .barwrap .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .barwrap .search{position:relative;margin-bottom:8px}
+    .barwrap .search input{width:100%;font:inherit;color:#1d1b18;background:#fff;border:1px solid #857e74;border-radius:999px;padding:8px 18px 8px 48px}
+    .barwrap .search button{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;line-height:1;cursor:pointer}
+    .barwrap select,.barwrap .pills button{font:inherit;color:#1d1b18;background-color:#fff;border:1px solid #857e74;border-radius:999px;padding:7px 14px;cursor:pointer}
+    .barwrap select{max-width:100%;text-overflow:ellipsis;field-sizing:content;-webkit-appearance:none;appearance:none;padding-inline:16px 34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") left 16px center no-repeat}
+    .barwrap select hr{height:0;margin:0;border:0;border-top:1px dashed #999}
+    .barwrap .pills{display:flex;gap:6px;flex-wrap:wrap}
+    .barwrap .pills button[aria-pressed=true]{background-color:#b4472e;border-color:#b4472e;color:#fff;font-weight:700}
+    .barwrap .found{color:#6d675f;font-size:1.0625rem;margin-top:8px}
+    #wallet-toggle-btn{margin-inline-start:auto}
+    main{max-width:1400px !important}
+  </style>
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--ink:#1d1b18;--soft:#6d675f;--line:#e4ded4;--control:#857e74;--accent:#b4472e;--ok:#1f6b3a;--bad:#a32d2d;--unknown:#8a5a00}
-@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#22201d;--ink:#f1ede6;--soft:#aba397;--line:#35322d;--control:#7d766b;--accent:#ff8d6e;--ok:#6fd08f;--bad:#ff9a9a;--unknown:#e6b455}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.1875rem/1.5 system-ui,"Segoe UI",Arial,sans-serif}
-header{padding:24px 16px 0;max-width:1400px;margin:auto}
-h1{margin:0}
-#home{display:block;border-radius:16px}
-.hero{position:relative;container-type:inline-size}
-.stats{pointer-events:none;position:absolute;left:50%;transform:translate(-50%,-50%);top:64%;margin:0;text-align:center;white-space:nowrap;color:#d56047;line-height:1.25;font-family:Assistant,system-ui,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:max(1rem,2.6cqw)}
-.stats b{font-size:1.4em;font-variant-numeric:tabular-nums}
-.stats span{display:block}
-@media(max-width:700px){.stats{top:53%;font-size:max(1rem,5.55cqw);line-height:1.3}.stats b{font-size:1.3em}}
-h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 80%;border-radius:16px}
-@media(max-width:700px){h1 img{aspect-ratio:2000/1160;object-position:50% 50%}}
-.sub{color:var(--soft);font-size:1.0625rem}
-.subrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.rights{border:0;background:none;padding:4px 0;color:var(--accent);font-size:1.0625rem;text-decoration:underline;margin-inline-start:auto}
-#legal{max-width:min(560px,92vw);padding:0;border:2px solid var(--accent);border-radius:16px;background:var(--card);color:var(--ink)}
-#legal>div{padding:20px 22px}#legal h2{margin:0 0 8px;font-size:1.4375rem}
-#legal::backdrop{background:rgba(0,0,0,.5)}
-.barwrap{max-width:1400px;margin:auto;padding:12px 16px 10px}
-@media(min-width:701px) and (min-height:500px){.barwrap{position:sticky;top:0;z-index:10;background:var(--bg)}}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.search{position:relative;margin-bottom:8px}
-.search input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--control);border-radius:999px;padding:8px 18px 8px 48px}
-.search input::placeholder{color:var(--soft)}
-.search button{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:0;background:transparent;line-height:1}
-.found{color:var(--soft);font-size:1.0625rem;margin-top:8px}
-.found:empty{display:none}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pills button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
-select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--control);border-radius:999px;padding:7px 14px}
-button{cursor:pointer}
-select{max-width:100%;text-overflow:ellipsis;field-sizing:content}
-select hr{height:0;margin:0;border:0;border-top:1px dashed #999}
-select{-webkit-appearance:none;appearance:none;padding-inline:16px 34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") left 16px center no-repeat}
-main{max-width:1400px;margin:auto;padding:12px 16px 40px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
-article{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
-@media(hover:hover){article:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.08)}}
-article img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line);border-radius:15px 15px 0 0}
-.body{flex:1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
-.foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.share{margin-inline-start:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px}
-.targets{display:flex;gap:4px}.targets[hidden]{display:none}
-.ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--soft)}
-.ic:hover,.ic[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
-.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.said{flex-basis:100%;font-size:.9375rem;color:var(--soft);text-align:end}.said:empty{display:none}
-.badge{align-self:flex-start;font-size:.9375rem;font-weight:700;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:1px 9px}
-h3{margin:2px 0 0;font-size:1.4375rem;line-height:1.3}
-.artists{font-weight:600}
-.desc{position:relative;margin:6px 0;padding:6px 10px;background:var(--bg);border-inline-start:4px solid var(--accent);border-radius:6px;font-size:1.0625rem}
-.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.more{display:none;position:absolute;top:0;left:0;right:0;z-index:5;padding:10px 12px;padding-inline-end:36px;background:var(--card);border:2px solid var(--accent);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.desc.has-more{padding-inline-end:36px;cursor:pointer}
-.toggle{position:absolute;z-index:6;inset-inline-end:5px;top:5px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:linear-gradient(var(--card),var(--card)) center/10px 2px no-repeat,linear-gradient(var(--card),var(--card)) center/2px 10px no-repeat,var(--accent)}
-.toggle[aria-expanded=true]{background:linear-gradient(var(--card),var(--card)) center/10px 2px no-repeat,var(--accent)}
-@media(hover:hover){.desc.has-more:not(.closed):hover .more{display:block}}
-.desc.open .more{display:block}
-.desc.has-more:not(.closed):hover .toggle:not(:focus-visible),.desc.open .toggle:not(:focus-visible){opacity:0}
-.meta{color:var(--soft);font-size:1.0625rem}
-.info{margin:8px 0 4px;border-top:1px solid var(--line);font-size:1.0625rem}
-.info>div{padding:8px 0}
-.info>div+div{border-top:1px solid var(--line)}
-.info strong{display:block;font-weight:700}
-.acc{display:flex;align-items:center;gap:2px}
-.acc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.acc.yes{color:var(--ok)}
-.acc.no{color:var(--bad)}
-.acc.unknown{color:var(--unknown)}
-a{color:var(--accent)}
-#setup{max-width:1400px;margin:8px auto;padding:0 16px}
-textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius:10px;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--control)}
-.msg{grid-column:1/-1;color:var(--soft)}
-.group{grid-column:1/-1;margin:8px 0 0;font-size:1.6875rem}
-@media(min-width:1000px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-html{scroll-padding-top:150px}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;right:8px;top:-80px;z-index:20;padding:8px 14px;background:var(--card);border:2px solid var(--accent);border-radius:10px}
-.skip:focus{top:8px}
-@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none!important}}
-@media(forced-colors:active){.pills button[aria-pressed=true]{outline:3px solid Highlight}.toggle{border:1px solid ButtonText;forced-color-adjust:none}}
+  .shares{display:inline-flex;gap:4px;flex-wrap:wrap}
+  .sh{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(31,29,26,.3);background:rgba(255,255,255,.65);color:#1F1D1A;cursor:pointer}
+  .sh:hover{border-color:#1F1D1A;background:#fff}
+  .sh.done{background:#1F1D1A;color:#FBF8F1}
+  .sh svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card-desc{margin-top:.4rem;font-size:.82rem;line-height:1.55;color:#1F1D1A;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 </style>
+<style>
+  .card-artists{font-size:1.05rem;line-height:1.5;margin-bottom:.35rem}
+  .card-desc{font-size:.9rem}
+  .desc-box .card-desc{display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:4 !important;overflow:hidden}
+  .desc-box.open .card-desc{-webkit-line-clamp:unset !important;display:block !important}
+  .more-btn{display:block;margin-top:4px;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,linear-gradient(#FBF8F1,#FBF8F1) center/2px 11px no-repeat,#1F1D1A !important;margin-inline-start:auto}
+  .desc-box.open .more-btn{background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,#1F1D1A !important}
+  .more-btn[hidden]{display:none}
+  .page-link{display:inline-block;margin:.35rem 0;font-size:.9rem;font-weight:700;color:#9F1239;text-decoration:underline}
+  .card-info{border-top:1px dashed rgba(31,29,26,.2);padding-top:.6rem;font-size:.8rem;line-height:1.55}
+  .card-info dt{color:#5C574F;width:3.6rem;flex:none}
+  .card-info dd{font-weight:500}
+  .card-barcode{max-width:150px;margin-inline:auto;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;color:#5C574F}
+  .card-barcode svg{height:26px}
+</style>
+<style id="big-text">
+  /* טקסט גדול יותר, על חשבון קישוטים */
+  article.ephemera-card h2{font-size:1.85rem;line-height:1.2}
+  article.ephemera-card .card-artists{font-size:1.2rem}
+  article.ephemera-card .card-desc{font-size:1.1rem;line-height:1.55}
+  article.ephemera-card .page-link{font-size:1.1rem}
+  article.ephemera-card .card-info{font-size:1.05rem;line-height:1.6}
+  article.ephemera-card .card-info dt{width:4.4rem}
+  article.ephemera-card .text-sm{font-size:1.2rem;line-height:1.4}
+  article.ephemera-card .text-xs{font-size:1.05rem;line-height:1.5}
+  article.ephemera-card [class*="text-[11px]"]{font-size:.95rem}
+  article.ephemera-card [class*="text-[10px]"]{font-size:.85rem}
+  article.ephemera-card .rubber-stamp{font-size:.95rem}
+  article.ephemera-card .flex.items-center.justify-between{flex-wrap:wrap}
+  article.ephemera-card .sh{width:40px;height:40px}
+  article.ephemera-card .sh svg{width:21px;height:21px}
+  article.ephemera-card .more-btn{width:32px;height:32px}
+  /* ספח צר: הקו המקווקו זז שמאלה */
+  article.ephemera-card > [class*="w-[86px]"]{width:38px;padding:10px 2px}
+  article.ephemera-card > [class*="w-[86px]"] > span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem}
+  article.ephemera-card .ticket-notch-top,article.ephemera-card .ticket-notch-bottom{left:28px}
+  /* פחות שוליים וקישוטים */
+  article.ephemera-card .p-5{padding:.9rem}
+  article.ephemera-card.p-3\.5{padding:.45rem}
+  article.ephemera-card .p-4{padding:.75rem}
+  article.ephemera-card .museum-sticker{display:none}
+  article.ephemera-card .pl-8{padding-left:0}
+</style>
+<style id="fold">
+  /* כתובת, שעות ונגישות מקופלים */
+  .fold{border-top:1px dashed rgba(31,29,26,.2);padding-top:.5rem}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;cursor:pointer;list-style:none;font-size:1.05rem;font-weight:700;min-height:40px}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,linear-gradient(#FBF8F1,#FBF8F1) center/2px 11px no-repeat,#1F1D1A}
+  .fold[open] summary::after{background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,#1F1D1A}
+  .fold .card-info{border-top:0 !important;padding-top:.3rem}
+</style>
+<style id="link-line">
+  /* הקישור צמוד תמיד לקו שמעל שם הגלריה */
+  article.ephemera-card .page-link{display:block;width:fit-content;margin:auto 0 0;padding:.35rem 0 .3rem;line-height:1.2}
+  article.ephemera-card .page-link + div{margin-top:0 !important}
+</style>
+<style id="title-font">
+  /* גופן אחד לשמות התערוכות, בכל הכרטיסים */
+  article.ephemera-card h2{font-family:Rubik,Heebo,sans-serif;font-weight:700}
+</style>
+<style id="bar-cards">
+  /* אזור החיפוש והסינון בשפה של הכרטיסים */
+  nav.barwrap{position:relative;width:calc(100% - 32px);max-width:1368px;margin:14px auto 0;padding:18px 18px 14px;background:#FBF8F1;border:1px solid rgba(31,29,26,.2);border-radius:8px;box-shadow:0 3px 10px rgba(31,29,26,.09),0 1px 2px rgba(31,29,26,.08);font-family:Heebo,sans-serif}
+  @media(min-width:701px) and (min-height:500px){nav.barwrap{position:sticky;top:12px;background:#FBF8F1}}
+  nav.barwrap::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2.5deg);width:112px;height:22px;background:rgba(246,238,214,.9);border-inline:1px dashed rgba(31,29,26,.2);box-shadow:0 1px 3px rgba(31,29,26,.12);pointer-events:none}
+  nav.barwrap .search{margin-bottom:12px;padding-bottom:12px;border-bottom:2px dashed rgba(31,29,26,.22)}
+  nav.barwrap .search input{background:#fff;border:1px solid rgba(31,29,26,.3);border-radius:6px;outline:1px solid rgba(31,29,26,.14);outline-offset:3px;color:#1F1D1A}
+  nav.barwrap .search input:focus{outline:2px solid #1F1D1A}
+  nav.barwrap .search button{top:calc(50% - 6px)}
+  nav.barwrap select,nav.barwrap .pills button{border:1px solid rgba(31,29,26,.35);border-radius:4px;color:#1F1D1A;font-weight:500;box-shadow:2px 2px 0 rgba(31,29,26,.14)}
+  nav.barwrap select{background-color:#fff}
+  nav.barwrap select#city{background-color:#F3E3B8}
+  nav.barwrap select#venue{background-color:#E7D8C3}
+  nav.barwrap .pills{gap:9px}
+  nav.barwrap .pills button[data-v=""]{background-color:#fff}
+  nav.barwrap .pills button[data-v="new"]{background-color:#D9E4EC}
+  nav.barwrap .pills button[data-v="soon"]{background-color:#DCE5D5}
+  nav.barwrap .pills button[data-v="ending"]{background-color:#F2D5C9}
+  nav.barwrap .pills button[aria-pressed=true]{background-color:#1F1D1A;border-color:#1F1D1A;color:#FBF8F1;font-weight:700;outline:1px solid #FBF8F1;outline-offset:-4px}
+  nav.barwrap .found{font-family:"IBM Plex Mono",Heebo,monospace;color:#5C574F}
+</style>
+<style id="all-rubik">
+  /* Rubik בכל הדף. המספרים שעל תמונת הכותרת נשארים בגופן שמתאים לתמונה. */
+  body, body *:not(.stats):not(.stats *){font-family:Rubik,system-ui,sans-serif !important}
+</style>
+<style id="stamp-banner">
+  /* באנר אוסף בולים */
+  #top .hero.stamps{position:relative;container-type:inline-size;aspect-ratio:3/1;background:#FBF8F1;border:1px solid rgba(31,29,26,.2);border-radius:10px;box-shadow:0 3px 10px rgba(31,29,26,.09);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #top .stamp{position:absolute;background:#fff;padding:.9cqw;border:.6cqw dotted #EFEAE0;box-shadow:0 3px 8px rgba(31,29,26,.18)}
+  #top .stamp svg,#top .stamp img{display:block;width:100%;height:100%;object-fit:cover}
+  #top .s-wave img{object-position:30% 50%}
+  #top .s-lily img{object-position:50% 85%}
+  #top .s-sun{right:4%;top:11%;width:15.5%;height:76%;transform:rotate(4deg)}
+  #top .s-wave{left:4%;top:9%;width:17%;height:40%;transform:rotate(-6deg)}
+  #top .s-lily{left:9%;top:53%;width:15%;height:36%;transform:rotate(4deg)}
+  #top .bn-text{text-align:center;max-width:56%}
+  #top .bn-text h1{margin:0;font-size:5.2cqw;line-height:1.25;font-weight:800}
+  #top .bn-text h1 a{color:#1D4ED8;text-decoration:none}
+  #top .bn-stats{margin:1cqw 0 0;font-size:2.6cqw;color:#1F1D1A}
+  #top .bn-stats b{font-size:1.35em;font-weight:800}
+  @media(max-width:700px){
+    #top .hero.stamps{aspect-ratio:auto;display:block;padding:0 14px 18px}
+    #top .stamp{position:relative;display:inline-block;top:auto;right:auto;left:auto;height:auto;padding:5px;border-width:4px;vertical-align:middle;margin:16px 1.5% 6px}
+    #top .s-sun{width:24%;aspect-ratio:4/5}
+    #top .s-wave{width:33%;aspect-ratio:3/2}
+    #top .s-lily{width:30%;aspect-ratio:3/2}
+    #top .bn-text{max-width:100%}
+    #top .bn-text h1{font-size:2rem}
+    #top .bn-stats{font-size:1.15rem}
+    #top .bn-stats span{display:block}
+    #top .bn-stats .dot{display:none}
+  }
+</style>
+<style id="a11y">
+  .rubber-stamp{opacity:1 !important}
+  #search-input::placeholder{color:#5C574F;opacity:1}
+  nav.barwrap select,nav.barwrap .pills button,nav.barwrap .search input{border-color:#857e74}
+  html{scroll-padding-top:190px}
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .skip{position:absolute;right:8px;top:-80px;z-index:60;padding:10px 16px;background:#FBF8F1;border:2px solid #1F1D1A;border-radius:8px;font-weight:700;color:#1F1D1A}
+  .skip:focus{top:8px}
+  @media(prefers-reduced-motion:reduce){.ephemera-card,.ephemera-card:hover{transition:none !important;transform:none !important}}
+</style>
+<style id="banner-zoom">
+  /* גודל קבוע ביחידות טקסט, כדי שהגדלת הדף תגדיל גם את הכיתוב בבאנר */
+  #top .bn-text h1{font-size:3.5rem;text-wrap:balance}
+  #top .bn-stats{font-size:1.6rem;margin-top:.6rem}
+  @media(max-width:480px){#top .bn-text h1{font-size:2rem}#top .bn-stats{font-size:1.15rem}}
+</style>
+  <style>
+    .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .shared-head{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .shared-head h2{font-size:1.6rem;font-weight:700}
+    .shared-head button,#notify,#setup button{border:1px solid #857e74;border-radius:4px;background:#fff;padding:6px 14px;cursor:pointer}
+    #notify{display:block;margin:10px auto}
+    #notify[hidden]{display:none}
+    #setup{max-width:1400px;margin:8px auto;padding:0 16px}
+    #setup textarea{width:100%;height:110px;direction:ltr;font:12px monospace;border-radius:8px;padding:8px;border:1px solid #857e74}
+  </style>
 </head>
-<body>
-<a class="skip" href="#list">דילוג לרשימת התערוכות</a>
-<header>
-  <div class="hero">
-    <h1><a id="home" href="./" title="לעמוד הראשי"><picture><source media="(max-width:700px)" srcset="banner-mobile-v5.jpg" width="2000" height="1160"><img src="banner-wide-v2.jpg" width="2000" height="857" alt="אז מה רואים השבוע?"></picture></a></h1>
-  <p class="stats" id="stats" hidden></p>
-  </div>
-  <div class="subrow">
-    <div class="sub" id="updated"></div>
-    <button type="button" class="rights" aria-haspopup="dialog" onclick="document.getElementById('legal').showModal()"><span aria-hidden="true">ⓘ</span> זכויות והבהרות</button>
-  </div>
-</header>
-<dialog id="legal" aria-labelledby="legal-title" onclick="if(event.target===this)this.close()">
-  <div>
-    <h2 id="legal-title">זכויות והבהרות</h2>
-    <p>הזכויות בתמונות, ביצירות ובטקסטים המוצגים באתר שמורות לבעליהן: האמנים, הצלמים, הגלריות והמוזיאונים. הם מוצגים כאן כמידע אינפורמטיבי בלבד, ולעידוד צריכת התרבות בישראל. האתר אינו מסחרי.</p>
-    <p>המידע על תאריכים, שעות פתיחה ונגישות נאסף ממקורות פומביים ועשוי להשתנות. מומלץ לוודא אותו מול המקום לפני ההגעה.</p>
-    <form method="dialog"><button>סגירה</button></form>
-  </div>
-</dialog>
-<nav class="barwrap" aria-label="חיפוש וסינון תערוכות">
-  <div class="search">
-    <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="חיפוש תערוכה" placeholder="חיפוש: תערוכה, אמן, גלריה או עיר">
-    <button id="clear" type="button" aria-label="ניקוי החיפוש" hidden>✕</button>
-  </div>
-  <div class="bar">
-    <select id="city" aria-label="עיר"><option value="">כל הערים</option></select>
-    <select id="venue" aria-label="מקום תצוגה"><option value="">כל המוזיאונים והגלריות</option></select>
-    <div id="when" class="pills" role="group" aria-label="מתי">
-      <button data-v="" aria-pressed="true">כל התערוכות</button>
-      <button data-v="new" aria-pressed="false">חדשות</button>
-      <button data-v="soon" aria-pressed="false">נפתחות בקרוב</button>
-      <button data-v="ending" aria-pressed="false">ננעלות בקרוב</button>
+<body class="min-h-screen flex flex-col selection:bg-ink selection:text-[#FBF8F1]">
+  <a class="skip" href="#ephemera-grid">דילוג לרשימת התערוכות</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header id="top">
+    <div class="hero stamps">
+      <div class="stamp s-sun" role="img" aria-label="חמניות, וינסנט ואן גוך"><svg viewBox="243 196 312 389" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="banner-wide-v2.jpg" width="2000" height="857"/></svg></div>
+      <div class="stamp s-wave"><img src="images/art-wave.jpg" alt="הגל הגדול ליד קנגאווה, קצושיקה הוקוסאי"></div>
+      <div class="stamp s-lily"><img src="images/art-lilies.jpg" alt="חבצלות מים, קלוד מונה"></div>
+      <div class="bn-text">
+        <h1><a id="home" href="./" title="לעמוד הראשי">אז מה רואים השבוע?</a></h1>
+        <p class="bn-stats"><span><b id="n-shows"></b> תערוכות</span> <span class="dot" aria-hidden="true">·</span> <span><b id="n-places"></b> מוזיאונים וגלריות</span></p>
+      </div>
     </div>
-    <button id="notify" hidden>הפעלת התראות</button>
-  </div>
-  <div class="found" id="found"></div>
-</nav>
-<section id="setup" role="status" hidden></section>
-<p id="count" class="sr" role="status"></p>
-<main id="list" tabindex="-1"></main>
-<script src="app.js?v=24"></script>
+    <div class="subrow">
+      <div class="sub" id="updated"></div>
+      <button type="button" class="rights" id="rights"><span aria-hidden="true">ⓘ</span> זכויות והבהרות</button>
+    </div>
+  </header>
+  <nav class="barwrap" aria-label="חיפוש וסינון תערוכות">
+    <div class="search">
+      <input id="search-input" type="text" inputmode="search" autocomplete="off" aria-label="חיפוש תערוכה" placeholder="חיפוש: תערוכה, אמן, גלריה או עיר">
+      <button id="clear" type="button" aria-label="ניקוי החיפוש" hidden>✕</button>
+    </div>
+    <div class="bar">
+      <select id="city" aria-label="עיר"><option value="">כל הערים</option></select>
+      <select id="venue" aria-label="מקום תצוגה"><option value="">כל המוזיאונים והגלריות</option></select>
+      <div id="when" class="pills" role="group" aria-label="מתי">
+        <button type="button" data-v="" aria-pressed="true">כל התערוכות</button>
+        <button type="button" data-v="new" aria-pressed="false">חדשות</button>
+        <button type="button" data-v="soon" aria-pressed="false">נפתחות בקרוב</button>
+        <button type="button" data-v="ending" aria-pressed="false">ננעלות בקרוב</button>
+      </div>
+    </div>
+    <div class="found" id="results-counter"></div>
+  </nav>
+
+  <!-- Main Desk Workspace -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+    <!-- Ephemera Grid -->
+    <section id="ephemera-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch" tabindex="-1">
+      
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-[#FBF8F1] border-2 border-dashed border-ink/25 rounded-xl p-12 text-center my-8 max-w-lg mx-auto">
+      <h2 class="font-serif text-2xl font-bold text-ink mb-2">החיפוש שלכם בדיוק בין תערוכות.</h2>
+      <p id="empty-subtext" class="text-sm text-muted mb-6">נסו לשנות את הסינון לפי עיר, סטטוס, או נקו את שדה החיפוש.</p>
+      <button
+        type="button"
+        id="reset"
+        class="px-5 py-2.5 rounded-lg bg-ink text-[#FBF8F1] text-sm font-bold hover:bg-ink/85 transition-colors cursor-pointer"
+      >
+        להצגת כל האוסף
+      </button>
+    </div>
+
+  </main>
+  <dialog id="legal" aria-labelledby="legal-title" class="max-w-lg rounded-xl border-2 border-ink p-6 bg-[#FBF8F1] text-ink"><h2 id="legal-title" class="font-serif text-2xl font-black mb-2">זכויות והבהרות</h2><p class="text-sm leading-7 mb-3">הזכויות בתמונות, ביצירות ובטקסטים המוצגים באתר שמורות לבעליהן: האמנים, הצלמים, הגלריות והמוזיאונים. הם מוצגים כאן כמידע אינפורמטיבי בלבד, ולעידוד צריכת התרבות בישראל. האתר אינו מסחרי.</p><p class="text-sm leading-7 mb-4">המידע על תאריכים, שעות פתיחה ונגישות נאסף ממקורות פומביים ועשוי להשתנות. מומלץ לוודא אותו מול המקום לפני ההגעה.</p><form method="dialog"><button class="px-4 py-2 rounded-lg bg-ink text-[#FBF8F1] text-sm font-bold">סגירה</button></form></dialog>
+  <button id="notify" type="button" hidden>הפעלת התראות</button>
+  <section id="setup" role="status" hidden></section>
+  <p id="said" class="vh" role="status"></p>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
