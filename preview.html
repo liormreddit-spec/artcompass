@@ -1561,7 +1561,7 @@ const MOCK_SOURCES = {
           city: v.city || '',
           region: region(v.city || ''),
           medium: '',
-          dates: x.opens && x.closes ? fmt(x.opens) + ' — ' + fmt(x.closes) : x.opens ? fmt(x.opens) + ' —' : x.closes ? '— ' + fmt(x.closes) : '',
+          dates: x.opens && x.closes ? fmt(x.opens) + ' — ' + fmt(x.closes) : x.opens ? fmt(x.opens) + ' — ?' : x.closes ? '— ' + fmt(x.closes) : '?',
           status: status[0],
           statusFilter: status[0],
           stampColor: status[1],
@@ -1608,7 +1608,7 @@ const MOCK_SOURCES = {
         baseOpen(id);
         const e = list.find((i) => i.id === id);
         const url = SITE + 'x/' + e.code;
-        const text = [e.title + (e.curator ? ' – ' + e.curator : ''), e.venue + (e.city ? ', ' + e.city : ''), e.dates].filter(Boolean).join('\n');
+        const text = [e.title + (e.curator ? ' – ' + e.curator : ''), e.venue + (e.city ? ', ' + e.city : ''), e.dates.replace(/( — )?\?$/, '')].filter(Boolean).join('\n');
         document.getElementById('modal-description').parentElement.hidden = !e.description;
         document.getElementById('modal-access').textContent = e.access;
         document.getElementById('modal-extra').innerHTML = shareIcons(e, true);
@@ -1700,7 +1700,7 @@ const MOCK_SOURCES = {
   const shareData = (id) => {
     const e = EXHIBITIONS.find((i) => i.id === id);
     const url = 'https://artcompass-il.vercel.app/x/' + e.code;
-    const text = [e.title + (e.curator ? ' – ' + e.curator : ''), e.venue + (e.city ? ', ' + e.city : ''), e.dates].filter(Boolean).join('\n');
+    const text = [e.title + (e.curator ? ' – ' + e.curator : ''), e.venue + (e.city ? ', ' + e.city : ''), e.dates.replace(/( — )?\?$/, '')].filter(Boolean).join('\n');
     return { e, url, text };
   };
   const shareSvg = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + SHARE_ICONS[name] + '</svg>';
