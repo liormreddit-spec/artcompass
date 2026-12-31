@@ -214,8 +214,8 @@
   <header id="top">
     <div class="hero stamps">
       <div class="stamp s-sun" role="img" aria-label="חמניות, וינסנט ואן גוך"><svg viewBox="243 196 312 389" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="banner-wide-v2.jpg" width="2000" height="857"/></svg></div>
-      <div class="stamp s-wave" aria-hidden="true"><svg viewBox="82 74 176 116" preserveAspectRatio="xMidYMid slice"><rect x="82" y="74" width="176" height="116" fill="#e9dfc8"/><path d="M82 190v-50c30-50 75-55 90-28 8 16-8 26-20 16 14 34 52 38 106 14v48z" fill="#2b5a8a"/><path d="M190 190l30-38 26 38z" fill="#8aa6bd"/></svg></div>
-      <div class="stamp s-lily" aria-hidden="true"><svg viewBox="171 241 158 103" preserveAspectRatio="xMidYMid slice"><rect x="171" y="241" width="158" height="103" fill="#7ea39a"/><g fill="#cfe0c4"><ellipse cx="210" cy="285" rx="28" ry="10"/><ellipse cx="285" cy="315" rx="32" ry="11"/><ellipse cx="270" cy="265" rx="22" ry="8"/></g><g fill="#e8a7b4"><circle cx="212" cy="281" r="8"/><circle cx="288" cy="310" r="9"/></g></svg></div>
+      <div class="stamp s-wave"><img src="images/art-wave.jpg" alt="הגל הגדול ליד קנגאווה, קצושיקה הוקוסאי"></div>
+      <div class="stamp s-lily"><img src="images/art-lilies.jpg" alt="חבצלות מים, קלוד מונה"></div>
       <div class="bn-text">
         <h1><a id="home" href="#" onclick="resetFilters(event)" title="לעמוד הראשי">אז מה רואים השבוע?</a></h1>
         <p class="bn-stats"><span><b id="n-shows"></b> תערוכות</span> <span class="dot" aria-hidden="true">·</span> <span><b id="n-places"></b> מוזיאונים וגלריות</span></p>
@@ -1857,7 +1857,9 @@ const MOCK_SOURCES = {
   /* באנר אוסף בולים */
   #top .hero.stamps{position:relative;container-type:inline-size;aspect-ratio:3/1;background:#FBF8F1;border:1px solid rgba(31,29,26,.2);border-radius:10px;box-shadow:0 3px 10px rgba(31,29,26,.09);display:flex;align-items:center;justify-content:center;overflow:hidden}
   #top .stamp{position:absolute;background:#fff;padding:.9cqw;border:.6cqw dotted #EFEAE0;box-shadow:0 3px 8px rgba(31,29,26,.18)}
-  #top .stamp svg{display:block;width:100%;height:100%}
+  #top .stamp svg,#top .stamp img{display:block;width:100%;height:100%;object-fit:cover}
+  #top .s-wave img{object-position:30% 50%}
+  #top .s-lily img{object-position:50% 85%}
   #top .s-sun{right:4%;top:11%;width:15.5%;height:76%;transform:rotate(4deg)}
   #top .s-wave{left:4%;top:9%;width:17%;height:40%;transform:rotate(-6deg)}
   #top .s-lily{left:9%;top:53%;width:15%;height:36%;transform:rotate(4deg)}
