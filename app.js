@@ -143,6 +143,25 @@ function render() {
   markMore();
 }
 
+// Totals over the banner; the numbers count up once (not for people who asked for less motion).
+function showStats(shows, places) {
+  const num = n => el('b', String(n));
+  const a = num(shows), b = num(places), l1 = el('span'), l2 = el('span');
+  l1.append(a, ' תערוכות'); l2.append('ב-', b, ' מוזיאונים ', el('br'), 'וגלריות');
+  $('stats').replaceChildren(l1, l2);
+  $('stats').hidden = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = performance.now();
+  const step = now => {
+    const p = Math.min(1, Math.max(0, (now - start) / 1200)), ease = 1 - (1 - p) ** 3;
+    a.textContent = Math.round(shows * ease); b.textContent = Math.round(places * ease);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  // Animation frames pause in a background tab; make sure the final numbers are there.
+  setTimeout(() => { a.textContent = shows; b.textContent = places; }, 1500);
+}
+
 async function load() {
   const get = f => fetch(f, { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); });
   const [data, src] = await Promise.all([get('exhibitions.json'), get('sources.json')]);
@@ -153,7 +172,8 @@ async function load() {
   // Open shows first (newest opening first, then those with no date), upcoming ones last (soonest first).
   const group = x => x.opens && days(x.opens) > 0 ? 2 : x.opens ? 0 : 1;
   items.sort((a, b) => group(a) - group(b) || (group(a) === 2 ? a.opens.localeCompare(b.opens) : (b.opens || '').localeCompare(a.opens || '')));
-  $('updated').textContent = 'עודכן: ' + fmt(data.updated) + ' · ' + items.length + ' תערוכות';
+  $('updated').textContent = 'עודכן: ' + fmt(data.updated);
+  showStats(items.length, new Set(items.map(x => x.venue)).size);
   // Cities with the most museums and galleries first (3 or more, biggest first), a dashed line, then the rest A-B.
   const perCity = {};
   [...new Set(items.map(x => x.venue))].forEach(id => { const c = venues[id]?.city; if (c) perCity[c] = (perCity[c] || 0) + 1; });
