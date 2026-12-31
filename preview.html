@@ -1727,9 +1727,9 @@ const MOCK_SOURCES = {
   const pageLink = (ex) => (ex.url ? `<a class="page-link" href="${ex.url}" target="_blank" rel="noopener">לדף התערוכה</a>` : '');
   function cardDesc(ex) {
     if (!ex.description) return '';
-    return `<div class="desc-box"><p class="card-desc">${ex.description}</p><button type="button" class="more-btn" hidden aria-expanded="false" aria-label="הרחבת התיאור" onclick="toggleDesc(this)"></button></div>${pageLink(ex)}`;
+    return `<div class="desc-box"><p class="card-desc">${ex.description}</p><button type="button" class="more-btn" hidden aria-expanded="false" aria-label="הרחבת התיאור" onclick="toggleDesc(this)"></button></div>`;
   }
-  const pageLinkAlone = (ex) => (ex.description ? '' : pageLink(ex));
+  const pageLinkAlone = (ex) => pageLink(ex);
   function toggleDesc(button) {
     const open = button.closest('.desc-box').classList.toggle('open');
     button.setAttribute('aria-expanded', open);
@@ -1821,6 +1821,11 @@ const MOCK_SOURCES = {
   .fold summary::after{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,linear-gradient(#FBF8F1,#FBF8F1) center/2px 11px no-repeat,#1F1D1A}
   .fold[open] summary::after{background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,#1F1D1A}
   .fold .card-info{border-top:0 !important;padding-top:.3rem}
+</style>
+<style id="link-line">
+  /* הקישור צמוד תמיד לקו שמעל שם הגלריה */
+  article.ephemera-card .page-link{display:block;width:fit-content;margin:auto 0 0;padding:.35rem 0 .3rem;line-height:1.2}
+  article.ephemera-card .page-link + div{margin-top:0 !important}
 </style>
 </body>
 </html>
