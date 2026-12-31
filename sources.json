@@ -136,7 +136,11 @@
     {"id":"barbur","name":"גלריה ברבור","city":"ירושלים","address":"יפו 97, בניין כלל, קומה 6","hours":"ב׳–ה׳ 16:00–20:00 · ו׳ 10:00–14:00","url":"https://barburgallery.org/he/"},
     {"id":"eilat-artists","name":"גלריית אמני אילת","city":"אילת","address":"דרך יותם 1","hours":"ב׳–ה׳ 10:00–21:00 · ו׳ 10:00–14:00 · שבת 12:00–21:00","url":"https://braunfund.org/%D7%91%D7%99%D7%9F-%D7%9E%D7%99%D7%9D-%D7%9C%D7%A9%D7%9E%D7%99%D7%99%D7%9D-%D7%AA%D7%A2%D7%A8%D7%95%D7%9B%D7%AA-%D7%95%D7%A8%D7%A0%D7%A8-%D7%91%D7%A8%D7%90%D7%95%D7%9F-%D7%9E%D7%92%D7%99%D7%A2%D7%94/"},
     {"id":"gallery51","name":"גלריה 51, הגלריה העירונית","city":"מודיעין","address":"","hours":"","url":"https://www.facebook.com/gallery51modiin","social":true},
-    {"id":"eleyadeh","name":"גלריה אלעיאדה","city":"תל אביב","address":"ציהתל״י 23, יפו","hours":"","url":"https://www.instagram.com/eleyadeh.gallery/","social":true}
+    {"id":"eleyadeh","name":"גלריה אלעיאדה","city":"תל אביב","address":"ציהתל״י 23, יפו","hours":"","url":"https://www.instagram.com/eleyadeh.gallery/","social":true},
+    {"id":"afula-gallery","name":"הגלריה העירונית עפולה","city":"עפולה","address":"","hours":"","url":"https://www.facebook.com/AFULAGALERY","social":true},
+    {"id":"gvul-hanita","name":"גלריה גבול","city":"קיבוץ חניתה","address":"","hours":"","url":"https://www.facebook.com/gvulhanita","social":true},
+    {"id":"blue-bird","name":"גלריית הציפור הכחולה","city":"פתח תקווה","address":"רוטשילד 75","hours":"","url":"https://www.facebook.com/Petah.Tikva.Artists.Association","social":true},
+    {"id":"art-share","name":"גלריית Art Share","city":"פתח תקווה","address":"שחם 32, בית אמרגד","hours":"","url":"https://www.facebook.com/profile.php?id=100075583736505","social":true}
   ],
   "guides": ["https://www.erev-rav.com/israel-art-map"]
 }
