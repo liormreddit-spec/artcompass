@@ -1831,5 +1831,26 @@ const MOCK_SOURCES = {
   /* גופן אחד לשמות התערוכות, בכל הכרטיסים */
   article.ephemera-card h2{font-family:Rubik,Heebo,sans-serif;font-weight:700}
 </style>
+<style id="bar-cards">
+  /* אזור החיפוש והסינון בשפה של הכרטיסים */
+  nav.barwrap{position:relative;width:calc(100% - 32px);max-width:1368px;margin:14px auto 0;padding:18px 18px 14px;background:#FBF8F1;border:1px solid rgba(31,29,26,.2);border-radius:8px;box-shadow:0 3px 10px rgba(31,29,26,.09),0 1px 2px rgba(31,29,26,.08);font-family:Heebo,sans-serif}
+  @media(min-width:701px) and (min-height:500px){nav.barwrap{position:sticky;top:12px;background:#FBF8F1}}
+  nav.barwrap::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2.5deg);width:112px;height:22px;background:rgba(246,238,214,.9);border-inline:1px dashed rgba(31,29,26,.2);box-shadow:0 1px 3px rgba(31,29,26,.12);pointer-events:none}
+  nav.barwrap .search{margin-bottom:12px;padding-bottom:12px;border-bottom:2px dashed rgba(31,29,26,.22)}
+  nav.barwrap .search input{background:#fff;border:1px solid rgba(31,29,26,.3);border-radius:6px;outline:1px solid rgba(31,29,26,.14);outline-offset:3px;color:#1F1D1A}
+  nav.barwrap .search input:focus{outline:2px solid #1F1D1A}
+  nav.barwrap .search button{top:calc(50% - 6px)}
+  nav.barwrap select,nav.barwrap .pills button{border:1px solid rgba(31,29,26,.35);border-radius:4px;color:#1F1D1A;font-weight:500;box-shadow:2px 2px 0 rgba(31,29,26,.14)}
+  nav.barwrap select{background-color:#fff}
+  nav.barwrap select#city{background-color:#F3E3B8}
+  nav.barwrap select#venue{background-color:#E7D8C3}
+  nav.barwrap .pills{gap:9px}
+  nav.barwrap .pills button[data-v=""]{background-color:#fff}
+  nav.barwrap .pills button[data-v="new"]{background-color:#D9E4EC}
+  nav.barwrap .pills button[data-v="soon"]{background-color:#DCE5D5}
+  nav.barwrap .pills button[data-v="ending"]{background-color:#F2D5C9}
+  nav.barwrap .pills button[aria-pressed=true]{background-color:#1F1D1A;border-color:#1F1D1A;color:#FBF8F1;font-weight:700;outline:1px solid #FBF8F1;outline-offset:-4px}
+  nav.barwrap .found{font-family:"IBM Plex Mono",Heebo,monospace;color:#5C574F}
+</style>
 </body>
 </html>
