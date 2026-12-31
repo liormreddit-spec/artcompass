@@ -139,7 +139,7 @@ function render() {
   const none = words.length ? 'לא נמצאו תערוכות. נסו מילה אחרת או נקו את החיפוש.' : 'אין תערוכות להצגה כאן.';
   $('list').replaceChildren(...(shown.length ? list : [el('p', none, 'msg')]));
   $('count').textContent = shown.length ? 'מוצגות ' + shown.length + ' תערוכות' : none;
-  $('found').textContent = words.length && shown.length ? (shown.length === 1 ? 'נמצאה תערוכה אחת' : 'נמצאו ' + shown.length + ' תערוכות') : '';
+  $('found').textContent = words.length && shown.length ? (shown.length === 1 ? 'נמצאה תערוכה אחת שמתאימה' : 'נמצאו ' + shown.length + ' תערוכות שמתאימות') + ' ל"' + $('q').value.trim() + '"' : '';
   markMore();
 }
 
