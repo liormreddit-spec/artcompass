@@ -1785,5 +1785,33 @@ const MOCK_SOURCES = {
     document.fonts.ready.then(markMore);
   })();
 </script>
+<style id="big-text">
+  /* טקסט גדול יותר, על חשבון קישוטים */
+  article.ephemera-card h2{font-size:1.85rem;line-height:1.2}
+  article.ephemera-card .card-artists{font-size:1.2rem}
+  article.ephemera-card .card-desc{font-size:1.1rem;line-height:1.55}
+  article.ephemera-card .page-link{font-size:1.1rem}
+  article.ephemera-card .card-info{font-size:1.05rem;line-height:1.6}
+  article.ephemera-card .card-info dt{width:4.4rem}
+  article.ephemera-card .text-sm{font-size:1.2rem;line-height:1.4}
+  article.ephemera-card .text-xs{font-size:1.05rem;line-height:1.5}
+  article.ephemera-card [class*="text-[11px]"]{font-size:.95rem}
+  article.ephemera-card [class*="text-[10px]"]{font-size:.85rem}
+  article.ephemera-card .rubber-stamp{font-size:.95rem}
+  article.ephemera-card .flex.items-center.justify-between{flex-wrap:wrap}
+  article.ephemera-card .sh{width:40px;height:40px}
+  article.ephemera-card .sh svg{width:21px;height:21px}
+  article.ephemera-card .more-btn{width:32px;height:32px}
+  /* ספח צר: הקו המקווקו זז שמאלה */
+  article.ephemera-card > [class*="w-[86px]"]{width:38px;padding:10px 2px}
+  article.ephemera-card > [class*="w-[86px]"] > span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem}
+  article.ephemera-card .ticket-notch-top,article.ephemera-card .ticket-notch-bottom{left:28px}
+  /* פחות שוליים וקישוטים */
+  article.ephemera-card .p-5{padding:.9rem}
+  article.ephemera-card.p-3\.5{padding:.45rem}
+  article.ephemera-card .p-4{padding:.75rem}
+  article.ephemera-card .museum-sticker{display:none}
+  article.ephemera-card .pl-8{padding-left:0}
+</style>
 </body>
 </html>
