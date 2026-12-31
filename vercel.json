@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/x/:code", "destination": "/api/share?code=:code" }]
+}

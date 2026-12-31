@@ -148,7 +148,7 @@ function code(x) {
 }
 
 function shareControls(x, v) {
-  const url = SITE + '#x=' + code(x);
+  const url = SITE + 'x/' + code(x);
   const dates = [x.opens && 'פתיחה: ' + fmt(x.opens), x.closes && 'נעילה: ' + fmt(x.closes)].filter(Boolean).join(' · ');
   const text = [x.title + (x.artists ? ' – ' + x.artists : ''), [v.name, v.city].filter(Boolean).join(', '), dates].filter(Boolean).join('\n');
   const full = text + '\n' + url;
