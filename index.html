@@ -300,6 +300,11 @@
   nav.barwrap .pills button[data-v="ending"]{background-color:#F2D5C9}
   nav.barwrap .pills button[aria-pressed=true]{background-color:#1F1D1A;border-color:#1F1D1A;color:#FBF8F1;font-weight:700;outline:1px solid #FBF8F1;outline-offset:-4px}
   nav.barwrap .found{font-family:"IBM Plex Mono",Heebo,monospace;color:#5C574F}
+  /* בנייד: כפתורי "מתי" בשני טורים, כדי שנפתחות וננעלות יישארו באותה שורה */
+  @media(max-width:640px){
+    nav.barwrap .pills{display:grid;grid-template-columns:1fr 1fr;width:100%;flex:1 1 100%}
+    nav.barwrap .pills button{padding-inline:4px;white-space:nowrap;font-size:clamp(.8rem,4.2vw,1rem)}
+  }
 </style>
 <style id="all-rubik">
   /* Rubik בכל הדף. המספרים שעל תמונת הכותרת נשארים בגופן שמתאים לתמונה. */
