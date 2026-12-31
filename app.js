@@ -121,8 +121,8 @@ function card(x) {
 
 let when = '';
 
-// Search ignores vowel marks, quote marks and hyphens, so "מוזא" finds "מוז״א".
-const plain = s => String(s || '').replace(/[\u0591-\u05C7"'׳״’”“\-–]/g, '').toLowerCase();
+// Search ignores vowel marks, quote marks and hyphens, and treats וו/יי like ו/י, so "תקוה" finds "תקווה".
+const plain = s => String(s || '').replace(/[\u0591-\u05C7"'׳״’”“\-–]/g, '').replace(/ו+/g, 'ו').replace(/י+/g, 'י').toLowerCase();
 const searchText = x => plain([x.title, x.artists, x.desc, x.more, venues[x.venue]?.name, venues[x.venue]?.city].join(' '));
 
 function render() {
