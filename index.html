@@ -29,6 +29,11 @@ h1{margin:0}
 h1 img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 80%;border-radius:16px}
 @media(max-width:700px){h1 img{aspect-ratio:2000/1160;object-position:50% 50%}}
 .sub{color:var(--soft);font-size:1.0625rem}
+.subrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.rights{border:0;background:none;padding:4px 0;color:var(--accent);font-size:1.0625rem;text-decoration:underline;margin-inline-start:auto}
+#legal{max-width:min(560px,92vw);padding:0;border:2px solid var(--accent);border-radius:16px;background:var(--card);color:var(--ink)}
+#legal>div{padding:20px 22px}#legal h2{margin:0 0 8px;font-size:1.4375rem}
+#legal::backdrop{background:rgba(0,0,0,.5)}
 .barwrap{max-width:1400px;margin:auto;padding:12px 16px 10px}
 @media(min-width:701px) and (min-height:500px){.barwrap{position:sticky;top:0;z-index:10;background:var(--bg)}}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -101,8 +106,19 @@ html{scroll-padding-top:150px}
     <h1><a id="home" href="./" title="לעמוד הראשי"><picture><source media="(max-width:700px)" srcset="banner-mobile-v5.jpg" width="2000" height="1160"><img src="banner-wide-v2.jpg" width="2000" height="857" alt="אז מה רואים השבוע?"></picture></a></h1>
   <p class="stats" id="stats" hidden></p>
   </div>
-  <div class="sub" id="updated"></div>
+  <div class="subrow">
+    <div class="sub" id="updated"></div>
+    <button type="button" class="rights" aria-haspopup="dialog" onclick="document.getElementById('legal').showModal()"><span aria-hidden="true">ⓘ</span> זכויות והבהרות</button>
+  </div>
 </header>
+<dialog id="legal" aria-labelledby="legal-title" onclick="if(event.target===this)this.close()">
+  <div>
+    <h2 id="legal-title">זכויות והבהרות</h2>
+    <p>הזכויות בתמונות, ביצירות ובטקסטים המוצגים באתר שמורות לבעליהן: האמנים, הצלמים, הגלריות והמוזיאונים. הם מוצגים כאן כמידע אינפורמטיבי בלבד, ולעידוד צריכת התרבות בישראל. האתר אינו מסחרי.</p>
+    <p>המידע על תאריכים, שעות פתיחה ונגישות נאסף ממקורות פומביים ועשוי להשתנות. מומלץ לוודא אותו מול המקום לפני ההגעה.</p>
+    <form method="dialog"><button>סגירה</button></form>
+  </div>
+</dialog>
 <nav class="barwrap" aria-label="חיפוש וסינון תערוכות">
   <div class="search">
     <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="חיפוש תערוכה" placeholder="חיפוש: תערוכה, אמן, גלריה או עיר">
@@ -124,6 +140,6 @@ html{scroll-padding-top:150px}
 <section id="setup" role="status" hidden></section>
 <p id="count" class="sr" role="status"></p>
 <main id="list" tabindex="-1"></main>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
