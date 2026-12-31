@@ -109,14 +109,88 @@ function card(x) {
   if (v.address) info.append(row('כתובת', v.address));
   info.append(accessRow(v.access));
   b.append(info);
+  const foot = el('div', '', 'foot');
   if (web(x.url)) {
     const link = el('a', 'לדף התערוכה');
     link.href = x.url; link.target = '_blank'; link.rel = 'noopener';
     link.setAttribute('aria-label', 'לדף התערוכה ' + x.title + ' (נפתח בחלון חדש)');
-    b.append(link);
+    foot.append(link);
   }
+  foot.append(shareControls(x, v));
+  b.append(foot);
   a.append(b);
   return a;
+}
+
+// Sharing: one small button per card that opens WhatsApp, Facebook and Instagram.
+const SITE = 'https://artcompass-il.vercel.app/';
+const ICONS = {
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',
+  whatsapp: '<path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 8.5c-.8 3 3.500 7.300 6.500 6.500l.5-1.500-2.200-1-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1-1-2.200z"/>',
+  facebook: '<circle cx="12" cy="12" r="9"/><path d="M15.500 8h-1.200a2 2 0 0 0-2 2v11M9.500 13h5"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800v.01"/>'
+};
+
+function iconButton(tag, icon, label) {
+  const e = el(tag, '', 'ic ' + icon);
+  if (tag === 'button') e.type = 'button';
+  e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[icon] + '</svg>';
+  e.setAttribute('aria-label', label);
+  e.title = label;
+  return e;
+}
+
+// A short, stable code per exhibition, so a shared link opens that exhibition.
+function code(x) {
+  let h = 2166136261;
+  for (const c of x.venue + '|' + x.title) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+
+function shareControls(x, v) {
+  const url = SITE + '#x=' + code(x);
+  const dates = [x.opens && 'פתיחה: ' + fmt(x.opens), x.closes && 'נעילה: ' + fmt(x.closes)].filter(Boolean).join(' · ');
+  const text = [x.title + (x.artists ? ' – ' + x.artists : ''), [v.name, v.city].filter(Boolean).join(', '), dates].filter(Boolean).join('\n');
+  const full = text + '\n' + url;
+  const wrap = el('div', '', 'share'), menu = el('span', '', 'targets'), status = el('span', '', 'said');
+  menu.hidden = true;
+  status.setAttribute('role', 'status');
+  const toggle = iconButton('button', 'share', 'שיתוף התערוכה ' + x.title);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.onclick = () => {
+    menu.hidden = !menu.hidden;
+    status.textContent = '';
+    toggle.setAttribute('aria-expanded', !menu.hidden);
+  };
+  const outside = (icon, label, href) => {
+    const l = iconButton('a', icon, label);
+    l.href = href; l.target = '_blank'; l.rel = 'noopener';
+    return l;
+  };
+  const insta = iconButton('button', 'instagram', 'שיתוף באינסטגרם');
+  // Instagram has no share link: phones use their own share sheet, computers get the text copied.
+  insta.onclick = () => {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches)
+      return navigator.share({ title: x.title, text, url }).catch(() => {});
+    navigator.clipboard.writeText(full).then(
+      () => status.textContent = 'הטקסט הועתק. הדביקו אותו באינסטגרם.',
+      () => status.textContent = 'ההעתקה לא הצליחה.');
+    window.open('https://www.instagram.com/', '_blank', 'noopener');
+  };
+  menu.append(
+    outside('whatsapp', 'שיתוף בוואטסאפ', 'https://wa.me/?text=' + encodeURIComponent(full)),
+    outside('facebook', 'שיתוף בפייסבוק', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)),
+    insta);
+  wrap.append(menu, toggle, status);
+  return wrap;
+}
+
+// The code of a shared exhibition, when the page was opened from a shared link.
+const sharedCode = () => location.hash.startsWith('#x=') ? location.hash.slice(3) : '';
+
+function showAll() {
+  history.replaceState(null, '', location.pathname);
+  render();
 }
 
 let when = '';
@@ -129,6 +203,17 @@ function render() {
   const city = $('city').value, venue = $('venue').value;
   const words = plain($('q').value).split(/\s+/).filter(Boolean);
   $('clear').hidden = !$('q').value;
+  const one = sharedCode() && items.find(x => code(x) === sharedCode());
+  if (one) {
+    const back = el('button', 'לכל התערוכות', 'back');
+    back.type = 'button'; back.onclick = showAll;
+    const top = el('div', '', 'msg');
+    top.append(back);
+    $('list').replaceChildren(el('h2', 'התערוכה ששותפה', 'group'), top, card(one));
+    $('count').textContent = 'מוצגת התערוכה ' + one.title;
+    $('found').textContent = '';
+    return markMore();
+  }
   const shown = items.filter(x => (!city || venues[x.venue]?.city === city) && (!venue || x.venue === venue) && (!when || (when === 'new' ? x.fresh : x.kind === when)) && words.every(w => x.search.includes(w)));
   // Default view: new exhibitions first, then everything else. A single place or a search is one list.
   const fresh = when || venue || words.length ? [] : shown.filter(x => x.fresh);
@@ -248,3 +333,4 @@ $('notify').hidden = location.hash !== '#push';
 $('notify').onclick = () => enableNotifications().catch(e => $('setup').replaceChildren(el('p', 'ההפעלה נכשלה: ' + e.message)));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 load().catch(() => $('list').replaceChildren(el('p', 'לא הצלחתי לטעון את הנתונים. נסו לרענן.', 'msg')));
+window.addEventListener('hashchange', () => { if (items.length) { render(); scrollTo(0, 0); } });
