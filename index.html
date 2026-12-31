@@ -305,34 +305,6 @@
   /* Rubik בכל הדף. המספרים שעל תמונת הכותרת נשארים בגופן שמתאים לתמונה. */
   body, body *:not(.stats):not(.stats *){font-family:Rubik,system-ui,sans-serif !important}
 </style>
-<style id="stamp-banner">
-  /* באנר אוסף בולים */
-  #top .hero.stamps{position:relative;container-type:inline-size;aspect-ratio:3/1;background:#FBF8F1;border:1px solid rgba(31,29,26,.2);border-radius:10px;box-shadow:0 3px 10px rgba(31,29,26,.09);display:flex;align-items:center;justify-content:center;overflow:hidden}
-  #top .stamp{position:absolute;background:#fff;padding:.9cqw;border:.6cqw dotted #EFEAE0;box-shadow:0 3px 8px rgba(31,29,26,.18)}
-  #top .stamp svg,#top .stamp img{display:block;width:100%;height:100%;object-fit:cover}
-  #top .s-wave img{object-position:30% 50%}
-  #top .s-lily img{object-position:50% 85%}
-  #top .s-sun{right:4%;top:11%;width:15.5%;height:76%;transform:rotate(4deg)}
-  #top .s-wave{left:4%;top:9%;width:17%;height:40%;transform:rotate(-6deg)}
-  #top .s-lily{left:9%;top:53%;width:15%;height:36%;transform:rotate(4deg)}
-  #top .bn-text{text-align:center;max-width:56%}
-  #top .bn-text h1{margin:0;font-size:5.2cqw;line-height:1.25;font-weight:800}
-  #top .bn-text h1 a{color:#1D4ED8;text-decoration:none}
-  #top .bn-stats{margin:1cqw 0 0;font-size:2.6cqw;color:#1F1D1A}
-  #top .bn-stats b{font-size:1.35em;font-weight:800}
-  @media(max-width:700px){
-    #top .hero.stamps{aspect-ratio:auto;display:block;padding:0 14px 18px}
-    #top .stamp{position:relative;display:inline-block;top:auto;right:auto;left:auto;height:auto;padding:5px;border-width:4px;vertical-align:middle;margin:16px 1.5% 6px}
-    #top .s-sun{width:24%;aspect-ratio:4/5}
-    #top .s-wave{width:33%;aspect-ratio:3/2}
-    #top .s-lily{width:30%;aspect-ratio:3/2}
-    #top .bn-text{max-width:100%}
-    #top .bn-text h1{font-size:2rem}
-    #top .bn-stats{font-size:1.15rem}
-    #top .bn-stats span{display:block}
-    #top .bn-stats .dot{display:none}
-  }
-</style>
 <style id="a11y">
   .rubber-stamp{opacity:1 !important}
   #search-input::placeholder{color:#5C574F;opacity:1}
@@ -342,12 +314,6 @@
   .skip{position:absolute;right:8px;top:-80px;z-index:60;padding:10px 16px;background:#FBF8F1;border:2px solid #1F1D1A;border-radius:8px;font-weight:700;color:#1F1D1A}
   .skip:focus{top:8px}
   @media(prefers-reduced-motion:reduce){.ephemera-card,.ephemera-card:hover{transition:none !important;transform:none !important}}
-</style>
-<style id="banner-zoom">
-  /* גודל קבוע ביחידות טקסט, כדי שהגדלת הדף תגדיל גם את הכיתוב בבאנר */
-  #top .bn-text h1{font-size:3.5rem;text-wrap:balance}
-  #top .bn-stats{font-size:1.6rem;margin-top:.6rem}
-  @media(max-width:480px){#top .bn-text h1{font-size:2rem}#top .bn-stats{font-size:1.15rem}}
 </style>
   <style>
     .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -364,18 +330,45 @@
   <a class="skip" href="#ephemera-grid">דילוג לרשימת התערוכות</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header id="top">
-    <div class="hero stamps">
-      <div class="stamp s-sun" role="img" aria-label="חמניות, וינסנט ואן גוך"><svg viewBox="243 196 312 389" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="banner-wide-v2.jpg" width="2000" height="857"/></svg></div>
-      <div class="stamp s-wave"><img src="images/art-wave.jpg" alt="הגל הגדול ליד קנגאווה, קצושיקה הוקוסאי"></div>
-      <div class="stamp s-lily"><img src="images/art-lilies.jpg" alt="חבצלות מים, קלוד מונה"></div>
-      <div class="bn-text">
+    <style>
+      .hb{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:22px 8px 10px}
+      .hb-text{flex:1 1 380px}
+      .hb h1{margin:0;font-size:3.9rem;line-height:1.15;font-weight:800;text-wrap:balance}
+      .hb h1 a{color:#1F1D1A;text-decoration:none}
+      .hb-text .subrow{border-top:1px solid #CFC8BA;margin-top:18px;padding-top:14px}
+      .hb-art{position:relative;width:410px;height:308px;flex:none;margin:0 auto}
+      .hb-stampwrap{position:absolute;left:4px;top:4px;transform:rotate(-3.5deg);filter:drop-shadow(0 6px 10px rgba(31,29,26,.18))}
+      .hb-stamp{box-sizing:border-box;width:252px;height:288px;padding:15px;background:#FFFDF8;
+        -webkit-mask:radial-gradient(circle,transparent 5.5px,#000 6px) -9px -9px/18px 18px,linear-gradient(#000 0 0) content-box;
+        mask:radial-gradient(circle,transparent 5.5px,#000 6px) -9px -9px/18px 18px,linear-gradient(#000 0 0) content-box}
+      .hb-stamp img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid #DDD5C4}
+      .hb-card{position:absolute;right:6px;bottom:4px;width:212px;padding:26px 18px 16px;background:#F8F1E1;border:1px solid #D9CCAE;border-radius:4px;transform:rotate(3deg);box-shadow:0 10px 22px rgba(31,29,26,.16)}
+      .hb-card::before{content:"";position:absolute;top:13px;right:16px;width:7px;height:7px;border-radius:50%;background:#B4685A}
+      .hb-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:12px 0;border-top:1px solid #D9CCAE}
+      .hb-row + .hb-row{border-top:1px dashed #B7A987}
+      .hb-row span{font-size:1rem;font-weight:700;line-height:1.25}
+      .hb-row b{font-size:2.1rem;font-weight:800;line-height:1}
+      .hb-clip{position:absolute;top:-24px;left:30px;width:26px;height:58px;transform:rotate(-4deg)}
+      @media(max-width:700px){.hb{text-align:center;gap:18px}.hb-text{flex-basis:100%}.hb h1{font-size:2.5rem}.hb-text .subrow{justify-content:center}}
+      @media(max-width:450px){.hb-art{zoom:.84}}
+      @media(max-width:360px){.hb-art{zoom:.7}}
+    </style>
+    <div class="hb">
+      <div class="hb-text">
         <h1><a id="home" href="./" title="לעמוד הראשי">אז מה רואים השבוע?</a></h1>
-        <p class="bn-stats"><span><b id="n-shows"></b> תערוכות</span> <span class="dot" aria-hidden="true">·</span> <span><b id="n-places"></b> מוזיאונים וגלריות</span></p>
+        <div class="subrow">
+          <div class="sub" id="updated"></div>
+          <button type="button" class="rights" id="rights"><span aria-hidden="true">ⓘ</span> זכויות והבהרות</button>
+        </div>
       </div>
-    </div>
-    <div class="subrow">
-      <div class="sub" id="updated"></div>
-      <button type="button" class="rights" id="rights"><span aria-hidden="true">ⓘ</span> זכויות והבהרות</button>
+      <div class="hb-art">
+        <div class="hb-stampwrap"><div class="hb-stamp"><img src="images/art-almond.jpg" alt="ענפי שקדייה בפריחה, וינסנט ואן גוך"></div></div>
+        <div class="hb-card">
+          <svg class="hb-clip" viewBox="0 0 26 58" aria-hidden="true" fill="none" stroke="#B08A3E" stroke-width="3" stroke-linecap="round"><path d="M8 16v27a5 5 0 0 0 10 0V10a8 8 0 0 0-16 0v36a11 11 0 0 0 22 0V16"/></svg>
+          <p class="hb-row"><span>תערוכות</span><b id="n-shows"></b></p>
+          <p class="hb-row"><span>מוזיאונים וגלריות</span><b id="n-places"></b></p>
+        </div>
+      </div>
     </div>
   </header>
   <nav class="barwrap" aria-label="חיפוש וסינון תערוכות">
