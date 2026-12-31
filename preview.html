@@ -1757,7 +1757,7 @@ const MOCK_SOURCES = {
   /* ---- כל פרטי החלון הפנימי על הכרטיס עצמו ---- */
   function cardInfo(ex) {
     const row = (label, value) => `<div class="flex gap-2"><dt>${label}:</dt><dd>${value}</dd></div>`;
-    return '<dl class="card-info">' + row('כתובת', ex.address) + row('שעות', ex.hours.split(' · ').join('<br>')) + row('נגישות', ex.access) + '</dl>';
+    return '<details class="fold"><summary>כתובת, שעות ונגישות</summary><dl class="card-info">' + row('כתובת', ex.address) + row('שעות', ex.hours.split(' · ').join('<br>')) + row('נגישות', ex.access) + '</dl></details>';
   }
   openModal = () => {};
 </script>
@@ -1812,6 +1812,15 @@ const MOCK_SOURCES = {
   article.ephemera-card .p-4{padding:.75rem}
   article.ephemera-card .museum-sticker{display:none}
   article.ephemera-card .pl-8{padding-left:0}
+</style>
+<style id="fold">
+  /* כתובת, שעות ונגישות מקופלים */
+  .fold{border-top:1px dashed rgba(31,29,26,.2);padding-top:.5rem}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;cursor:pointer;list-style:none;font-size:1.05rem;font-weight:700;min-height:40px}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,linear-gradient(#FBF8F1,#FBF8F1) center/2px 11px no-repeat,#1F1D1A}
+  .fold[open] summary::after{background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,#1F1D1A}
+  .fold .card-info{border-top:0 !important;padding-top:.3rem}
 </style>
 </body>
 </html>
