@@ -835,12 +835,13 @@
               <h2 class="font-serif text-2xl font-black text-ink leading-tight mb-1.5">
                 ${ex.title}
               </h2>
-              <p class="text-xs text-muted mb-3">${ex.curator}</p>
+              <p class="card-artists text-muted">${ex.curator}</p>
               ${cardDesc(ex)}
             </div>
 
             <div class="space-y-3">
               <div class="pt-3 border-t border-dashed border-ink/20">
+                ${pageLinkAlone(ex)}
                 <p class="text-sm font-bold text-ink leading-snug">${ex.venue}</p>
                 <div class="flex items-center justify-between gap-2 mt-1 text-xs text-muted">
                   <span>${ex.city}</span>
@@ -850,7 +851,7 @@
 
               ${cardInfo(ex)}
               <div class="flex items-center justify-between gap-2 pt-1">
-                ${shareIcons(ex, true)}
+                ${shareIcons(ex, false)}
               </div>
             </div>
           </div>
@@ -858,7 +859,6 @@
           <!-- Left-hand Tear-off Stub -->
           <div class="w-[86px] shrink-0 border-r-2 border-dashed border-ink/25 p-2.5 flex flex-col items-center justify-between bg-ink/[0.03]">
             <span class="font-mono text-[11px] font-bold tracking-widest text-ink/80">${ex.venueCode}</span>
-            <div class="my-1">${generateBarcodeSVG(ex.serial, true)}</div>
             <span class="stub-vertical font-mono text-[10px] font-semibold tracking-widest text-muted" dir="ltr">${ex.serial}</span>
           </div>
         </article>
@@ -891,12 +891,13 @@
               <h2 class="font-serif text-2xl font-black text-ink leading-tight mb-1.5">
                 ${ex.title}
               </h2>
-              <p class="text-xs text-muted">${ex.curator}</p>
+              <p class="card-artists text-muted">${ex.curator}</p>
               ${cardDesc(ex)}
             </div>
 
             <div class="mt-4 pt-3 border-t border-ink/15 space-y-3">
               <div>
+                ${pageLinkAlone(ex)}
                 <p class="text-sm font-bold text-ink">${ex.venue}</p>
                 <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-muted">
                   <span>${ex.city}</span>
@@ -906,7 +907,7 @@
 
               ${cardInfo(ex)}
               <div class="flex items-center justify-between gap-2">
-                ${shareIcons(ex, true)}
+                ${shareIcons(ex, false)}
                 <span class="font-mono text-[10px] text-muted" dir="ltr">${ex.serial}</span>
               </div>
             </div>
@@ -953,12 +954,13 @@
               <h2 class="font-serif text-2xl font-black text-ink leading-tight mb-1.5">
                 ${ex.title}
               </h2>
-              <p class="text-xs text-muted">${ex.curator}</p>
+              <p class="card-artists text-muted">${ex.curator}</p>
               ${cardDesc(ex)}
             </div>
 
             <div class="mt-4 pt-3 border-t border-ink/15 space-y-3">
               <div>
+                ${pageLinkAlone(ex)}
                 <p class="text-sm font-bold text-ink">${ex.venue}</p>
                 <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-muted">
                   <span>${ex.city}</span>
@@ -968,7 +970,7 @@
 
               ${cardInfo(ex)}
               <div class="flex items-center justify-between gap-2">
-                ${shareIcons(ex, true)}
+                ${shareIcons(ex, false)}
               </div>
             </div>
           </div>
@@ -1721,7 +1723,25 @@ const MOCK_SOURCES = {
       setTimeout(() => button.classList.remove('done'), 1500);
     });
   }
-  const cardDesc = (ex) => (ex.description ? `<p class="card-desc">${ex.description}</p>` : '');
+  // תיאור בשתי שורות עם + להרחבה, וקישור טקסט לדף התערוכה
+  const pageLink = (ex) => (ex.url ? `<a class="page-link" href="${ex.url}" target="_blank" rel="noopener">לדף התערוכה</a>` : '');
+  function cardDesc(ex) {
+    if (!ex.description) return '';
+    return `<div class="desc-box"><p class="card-desc">${ex.description}</p><button type="button" class="more-btn" hidden aria-expanded="false" aria-label="הרחבת התיאור" onclick="toggleDesc(this)"></button></div>${pageLink(ex)}`;
+  }
+  const pageLinkAlone = (ex) => (ex.description ? '' : pageLink(ex));
+  function toggleDesc(button) {
+    const open = button.closest('.desc-box').classList.toggle('open');
+    button.setAttribute('aria-expanded', open);
+    button.setAttribute('aria-label', open ? 'קיצור התיאור' : 'הרחבת התיאור');
+  }
+  // The + shows only when there is more than two lines.
+  function markMore() {
+    document.querySelectorAll('.desc-box:not(.open)').forEach((box) => {
+      const p = box.querySelector('.card-desc');
+      box.querySelector('.more-btn').hidden = p.scrollHeight <= p.clientHeight + 1;
+    });
+  }
   updateWalletUI = () => {};
   updateModalWalletButton = () => {};
 </script>
@@ -1737,19 +1757,33 @@ const MOCK_SOURCES = {
   /* ---- כל פרטי החלון הפנימי על הכרטיס עצמו ---- */
   function cardInfo(ex) {
     const row = (label, value) => `<div class="flex gap-2"><dt>${label}:</dt><dd>${value}</dd></div>`;
-    const barcode = ex.style === 'ticket' ? '' :
-      `<div class="card-barcode">${generateBarcodeSVG(ex.serial, false)}<span dir="ltr">${ex.venueCode}-${ex.serial.replace('NO. ', '')}</span></div>`;
-    return '<dl class="card-info">' + row('כתובת', ex.address) + row('שעות', ex.hours.split(' · ').join('<br>')) + row('נגישות', ex.access) + '</dl>' + barcode;
+    return '<dl class="card-info">' + row('כתובת', ex.address) + row('שעות', ex.hours.split(' · ').join('<br>')) + row('נגישות', ex.access) + '</dl>';
   }
   openModal = () => {};
 </script>
 <style>
-  .card-desc{display:block !important;-webkit-line-clamp:unset !important}
+  .card-artists{font-size:1.05rem;line-height:1.5;margin-bottom:.35rem}
+  .card-desc{font-size:.9rem}
+  .desc-box .card-desc{display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:2 !important;overflow:hidden}
+  .desc-box.open .card-desc{-webkit-line-clamp:unset !important;display:block !important}
+  .more-btn{display:block;margin-top:4px;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,linear-gradient(#FBF8F1,#FBF8F1) center/2px 11px no-repeat,#1F1D1A !important;margin-inline-start:auto}
+  .desc-box.open .more-btn{background:linear-gradient(#FBF8F1,#FBF8F1) center/11px 2px no-repeat,#1F1D1A !important}
+  .more-btn[hidden]{display:none}
+  .page-link{display:inline-block;margin:.35rem 0;font-size:.9rem;font-weight:700;color:#9F1239;text-decoration:underline}
   .card-info{border-top:1px dashed rgba(31,29,26,.2);padding-top:.6rem;font-size:.8rem;line-height:1.55}
   .card-info dt{color:#5C574F;width:3.6rem;flex:none}
   .card-info dd{font-weight:500}
   .card-barcode{max-width:150px;margin-inline:auto;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;color:#5C574F}
   .card-barcode svg{height:26px}
 </style>
+<script>
+  (() => {
+    const draw = renderGrid;
+    renderGrid = () => { draw(); markMore(); };
+    addEventListener('resize', markMore);
+    addEventListener('load', markMore);
+    document.fonts.ready.then(markMore);
+  })();
+</script>
 </body>
 </html>
