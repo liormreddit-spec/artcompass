@@ -140,7 +140,8 @@
     {"id":"afula-gallery","name":"הגלריה העירונית עפולה","city":"עפולה","address":"חטיבה תשע 15","hours":"","url":"https://www.facebook.com/AFULAGALERY","social":true},
     {"id":"gvul-hanita","name":"גלריה גבול","city":"קיבוץ חניתה","address":"קיבוץ חניתה","hours":"","url":"https://www.facebook.com/gvulhanita","social":true},
     {"id":"blue-bird","name":"גלריית הציפור הכחולה","city":"פתח תקווה","address":"רוטשילד 75","hours":"","url":"https://www.facebook.com/Petah.Tikva.Artists.Association","social":true},
-    {"id":"art-share","name":"גלריית Art Share","city":"פתח תקווה","address":"שחם 32, בית אמרגד","hours":"","url":"https://www.facebook.com/profile.php?id=100075583736505","social":true}
+    {"id":"art-share","name":"גלריית Art Share","city":"פתח תקווה","address":"שחם 32, בית אמרגד","hours":"","url":"https://www.facebook.com/profile.php?id=100075583736505","social":true},
+    {"id":"foma","name":"פומא – גלריה לאמנות דיגיטלית","city":"תל אביב","address":"התנופה 6, קריית המלאכה","hours":"ה׳ 20:00–23:00 · ו׳ 12:00–15:00","url":"https://www.foma.co.il/"}
   ],
   "guides": ["https://www.erev-rav.com/israel-art-map"]
 }
